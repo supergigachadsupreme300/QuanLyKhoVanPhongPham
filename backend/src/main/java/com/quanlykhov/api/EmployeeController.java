@@ -18,13 +18,11 @@ public class EmployeeController {
         this.employeeRepository = employeeRepository;
     }
 
-
     @GetMapping
     public List<Employee> getAllEmployees() {
         return employeeRepository.findAll();
     }
 
-  
     @GetMapping("/{id}")
     public ResponseEntity<Employee> getEmployeeById(@PathVariable String id) {
         return employeeRepository.findById(id)
@@ -32,40 +30,44 @@ public class EmployeeController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
- 
     @PostMapping
     public ResponseEntity<?> createEmployee(@RequestBody Employee employee) {
-        if (employeeRepository.existsById(employee.getId())) {
+        if (employee.getMaNV() == null || employee.getMaNV().isBlank()) {
+            return ResponseEntity.badRequest().body("Mã nhân viên không được để trống!");
+        }
+        if (employeeRepository.existsById(employee.getMaNV())) {
             return ResponseEntity.badRequest().body("Mã nhân viên đã tồn tại!");
         }
-        Employee savedEmployee = employeeRepository.save(employee);
-        return ResponseEntity.ok(savedEmployee);
+        return ResponseEntity.ok(employeeRepository.save(employee));
     }
 
- 
     @PutMapping("/{id}")
-    public ResponseEntity<Employee> updateEmployee(@PathVariable String id, @RequestBody Employee employeeDetails) {
+    public ResponseEntity<Employee> updateEmployee(@PathVariable String id, @RequestBody Employee details) {
         return employeeRepository.findById(id)
-                .map(employee -> {
-                    employee.setFullName(employeeDetails.getFullName());
-                    employee.setPhone(employeeDetails.getPhone());
-                    Employee updatedEmployee = employeeRepository.save(employee);
-                    return ResponseEntity.ok(updatedEmployee);
+                .map(emp -> {
+                    emp.setHoTen(details.getHoTen());
+                    emp.setSdt(details.getSdt());
+                    return ResponseEntity.ok(employeeRepository.save(emp));
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteEmployee(@PathVariable String id) {
+    public ResponseEntity<?> deleteEmployee(@PathVariable String id) {
         if (!employeeRepository.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
-        employeeRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
+        try {
+            employeeRepository.deleteById(id);
+            return ResponseEntity.noContent().build();
+        } catch (Exception e) {
+            return ResponseEntity.badRequest()
+                    .body("Không thể xoá nhân viên này vì đang có tài khoản hoặc phiếu nhập/xuất liên quan!");
+        }
     }
 
     @GetMapping("/search")
     public List<Employee> searchEmployees(@RequestParam String keyword) {
-        return employeeRepository.findByFullNameContainingIgnoreCase(keyword);
+        return employeeRepository.findByHoTenContainingIgnoreCase(keyword);
     }
 }

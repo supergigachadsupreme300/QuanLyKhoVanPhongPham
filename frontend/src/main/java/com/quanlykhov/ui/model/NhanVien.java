@@ -1,7 +1,7 @@
 package com.quanlykhov.ui.model;
 
 /**
- * Anh xa bang NhanVien (MaNV, HoTen, Sdt, MaVT).
+ * Anh xa bang NhanVien (MaNV, HoTen, Sdt).
  */
 public class NhanVien {
 
@@ -11,6 +11,12 @@ public class NhanVien {
     private String maVT;
 
     public NhanVien() {
+    }
+
+    public NhanVien(String maNV, String hoTen, String sdt) {
+        this.maNV = maNV;
+        this.hoTen = hoTen;
+        this.sdt = sdt;
     }
 
     public NhanVien(String maNV, String hoTen, String sdt, String maVT) {
