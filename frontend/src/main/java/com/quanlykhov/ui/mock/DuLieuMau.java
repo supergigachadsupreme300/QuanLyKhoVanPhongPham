@@ -30,16 +30,16 @@ public final class DuLieuMau {
 
     private void khoiTao() {
         danhSachVaiTro.add(new VaiTro("VT01", "Quản trị viên", "Toàn quyền quản lý hệ thống"));
-        danhSachVaiTro.add(new VaiTro("VT02", "Nhân viên kho", "Quản lý kho, nhập - xuất hàng"));
-        danhSachVaiTro.add(new VaiTro("VT03", "Nhân viên bán hàng", "Xử lý đơn hàng, khách hàng"));
+        danhSachVaiTro.add(new VaiTro("VT02", "Nhân viên kho", "Quản lý hàng hóa, nhập - xuất hàng"));
+        danhSachVaiTro.add(new VaiTro("VT03", "Quản lý kho", "Quản lý sản phẩm, nhà cung cấp và thống kê nhập kho"));
 
         danhSachNhanVien.add(new NhanVien("NV01", "Nguyễn Văn Admin", "0909123456", "VT01"));
         danhSachNhanVien.add(new NhanVien("NV02", "Trần Thị Hương", "0909234567", "VT02"));
         danhSachNhanVien.add(new NhanVien("NV03", "Lê Minh Tuấn", "0909345678", "VT03"));
 
         danhSachTaiKhoan.add(new TaiKhoan("TK01", "admin", "admin123", AppConstants.TRANG_THAI_HOAT_DONG, "VT01", "NV01"));
-        danhSachTaiKhoan.add(new TaiKhoan("TK02", "kho1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT02", "NV02"));
-        danhSachTaiKhoan.add(new TaiKhoan("TK03", "banhang1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT03", "NV03"));
+        danhSachTaiKhoan.add(new TaiKhoan("TK02", "nv1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT02", "NV02"));
+        danhSachTaiKhoan.add(new TaiKhoan("TK03", "kho1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT03", "NV03"));
 
         quyenTheoVaiTro.put("VT01", String.join(",", Arrays.asList("tongquan", "taikhoan", "nhanvien", "vaitro")));
         quyenTheoVaiTro.put("VT02", String.join(",", Arrays.asList("tongquan")));
