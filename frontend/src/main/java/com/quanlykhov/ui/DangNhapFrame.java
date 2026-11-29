@@ -223,7 +223,7 @@ public class DangNhapFrame extends JFrame {
             lblLoi.setText("Tài khoản đang bị khoá. Vui lòng liên hệ quản trị viên.");
             return;
         }
-        if (!"VT01".equals(tk.getMaVT())) {
+        if (!"VT01".equals(tk.getMaVT()) && !"VT02".equals(tk.getMaVT())&& !"VT03".equals(tk.getMaVT())) {
             ThongBao.canhBao(this, "Tài khoản này không có quyền truy cập phân hệ Quản trị (Admin).\n"
                     + "Vui lòng dùng tài khoản quản trị viên.");
             return;

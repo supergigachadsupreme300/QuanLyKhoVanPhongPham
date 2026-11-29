@@ -5,15 +5,21 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextField;
 import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
 
 /**
  * Tien ich tao cac thanh phan giao dien dung chung cho cac trang quan ly.
@@ -61,9 +67,61 @@ public final class PanelUtil {
         return card;
     }
 
-    /** Boc bang trong scrollpane da trang tri. */
+    /** Boc bang trong scrollpane da trang tri va co hieu ung hover tren tieu de cot. */
     public static JScrollPane bocBang(JTable table) {
         UiTheme.trangTriBang(table);
+        table.setRowHeight(32);
+        table.setFont(UiTheme.FONT_BODY);
+        table.setForeground(UiTheme.TEXT);
+        table.setBackground(Color.WHITE);
+        table.setGridColor(UiTheme.BORDER);
+
+        JTableHeader header = table.getTableHeader();
+        if (header != null) {
+            final int[] cotHover = {-1};
+            header.setReorderingAllowed(false);
+            header.setFont(UiTheme.FONT_BOLD);
+            header.setPreferredSize(new Dimension(header.getPreferredSize().width, 36));
+
+            header.addMouseMotionListener(new MouseMotionAdapter() {
+                @Override
+                public void mouseMoved(MouseEvent e) {
+                    int col = header.columnAtPoint(e.getPoint());
+                    if (col != cotHover[0]) {
+                        cotHover[0] = col;
+                        header.repaint();
+                    }
+                }
+            });
+            header.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    if (cotHover[0] != -1) {
+                        cotHover[0] = -1;
+                        header.repaint();
+                    }
+                }
+            });
+
+            header.setDefaultRenderer(new DefaultTableCellRenderer() {
+                @Override
+                public Component getTableCellRendererComponent(
+                        JTable tbl, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                    JLabel lbl = (JLabel) super.getTableCellRendererComponent(
+                            tbl, value, isSelected, hasFocus, row, column);
+                    boolean dangHover = (column == cotHover[0]);
+                    lbl.setOpaque(true);
+                    lbl.setBackground(dangHover ? new Color(0xCB, 0xD5, 0xE1) : new Color(0xE2, 0xE8, 0xF0));
+                    lbl.setForeground(dangHover ? new Color(0x02, 0x06, 0x17) : new Color(0x0F, 0x17, 0x2A));
+                    lbl.setFont(dangHover ? UiTheme.FONT_BOLD.deriveFont(Font.BOLD, UiTheme.FONT_BOLD.getSize() + 1f) : UiTheme.FONT_BOLD);
+                    lbl.setBorder(BorderFactory.createCompoundBorder(
+                            BorderFactory.createMatteBorder(0, 0, 1, 1, UiTheme.BORDER),
+                            BorderFactory.createEmptyBorder(0, 10, 0, 10)));
+                    return lbl;
+                }
+            });
+        }
+
         JScrollPane sp = new JScrollPane(table);
         sp.setBorder(BorderFactory.createLineBorder(UiTheme.BORDER));
         sp.getViewport().setBackground(Color.WHITE);
