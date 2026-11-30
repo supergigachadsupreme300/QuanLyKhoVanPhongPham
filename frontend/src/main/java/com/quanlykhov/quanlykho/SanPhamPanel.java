@@ -278,6 +278,8 @@ public class SanPhamPanel extends JPanel {
                     dsTam.add(sanPham);
                 }
             }
+            
+
 
             capNhatComboTenSP(dsTam);
             String tenChonSauCapNhat = cbTenSP.getSelectedIndex() > 0 ? String.valueOf(cbTenSP.getSelectedItem()) : "";

@@ -60,6 +60,7 @@ public class NhaCungCapPanel extends JPanel {
         cbTenNCC.addItem("Tất cả nhà cung cấp");
 
         cbSapXep.addItem("Mã NCC (tăng dần)");
+        cbSapXep.addItem("Mã NCC (giảm dần)");
         cbSapXep.addItem("Tên nhà cung cấp (A-Z)");
         cbSapXep.addItem("Tên nhà cung cấp (Z-A)");
 
@@ -179,9 +180,10 @@ public class NhaCungCapPanel extends JPanel {
         String sapXepTheo = "ma";
         String thuTu = "tang";
         switch (cbSapXep.getSelectedIndex()) {
-            case 1: sapXepTheo = "ten"; thuTu = "tang"; break;
-            case 2: sapXepTheo = "ten"; thuTu = "giam"; break;
-            default: sapXepTheo = "ma"; thuTu = "tang"; break;
+            case 1: sapXepTheo = "ma"; thuTu = "giam"; break;  // Mã NCC (giảm dần)
+            case 2: sapXepTheo = "ten"; thuTu = "tang"; break; // Tên NCC (A-Z)
+            case 3: sapXepTheo = "ten"; thuTu = "giam"; break; // Tên NCC (Z-A)
+            default: sapXepTheo = "ma"; thuTu = "tang"; break; // Mã NCC (tăng dần)
         }
 
         StringBuilder query = new StringBuilder("/nha-cung-cap/tim-kiem?sapXepTheo=" + sapXepTheo + "&thuTu=" + thuTu);
@@ -225,6 +227,19 @@ public class NhaCungCapPanel extends JPanel {
                 }
                 dsNCCHienTai.add(ncc);
             }
+
+            dsNCCHienTai.sort((a, b) -> {
+                String maA = ApiClient.str(a, "maNCC");
+                String maB = ApiClient.str(b, "maNCC");
+                String tenA = ApiClient.str(a, "tenNCC");
+                String tenB = ApiClient.str(b, "tenNCC");
+                switch (cbSapXep.getSelectedIndex()) {
+                    case 1: return maB.compareToIgnoreCase(maA);   // Mã NCC (giảm dần)
+                    case 2: return tenA.compareToIgnoreCase(tenB); // Tên NCC (A-Z)
+                    case 3: return tenB.compareToIgnoreCase(tenA); // Tên NCC (Z-A)
+                    default: return maA.compareToIgnoreCase(maB);  // Mã NCC (tăng dần)
+                }
+            });
 
             model.xoaHet();
             for (Map<String, Object> ncc : dsNCCHienTai) {

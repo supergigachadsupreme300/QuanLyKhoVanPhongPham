@@ -976,7 +976,7 @@ public class NhanVienKhoPanel extends JPanel {
             String so = khoaTK.substring(2);
             return "NV" + (so.length() == 1 ? "0" + so : so);
         }
-
+        
         return "NV01";
     }
 
@@ -1050,6 +1050,10 @@ public class NhanVienKhoPanel extends JPanel {
             }
         }
         return dsNhap;
+    }
+    public static Integer layTonKhoGhiDe(String maSP) {
+        if (maSP == null) return null;
+        return TON_KHO_LUU.get(maSP.trim().toUpperCase(Locale.ROOT));
     }
 
     private BigDecimal parseSoTien(String raw) {
