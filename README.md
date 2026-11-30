@@ -44,6 +44,32 @@ mvn clean install
 mvn spring-boot:run
 ```
 
+## Run with Docker (full stack)
+
+Prerequisites: Docker Desktop.
+
+```bash
+# Build and start all services (MySQL + backend + frontend)
+docker compose up -d --build
+
+# Check status
+docker compose ps
+
+# View logs
+docker compose logs -f backend
+```
+
+Endpoints:
+- Backend API: http://localhost:8080/api
+- MySQL: localhost:3306 (root / root)
+- Frontend (Swing via noVNC): http://localhost:6080
+
+Stop:
+```bash
+docker compose down        # keep data
+docker compose down -v     # remove data volume
+```
+
 ## Team Members
 - Add team member names here
 

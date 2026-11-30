@@ -41,8 +41,8 @@ public final class DuLieuMau {
         danhSachTaiKhoan.add(new TaiKhoan("TK02", "nv1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT02", "NV02"));
         danhSachTaiKhoan.add(new TaiKhoan("TK03", "kho1", "123456", AppConstants.TRANG_THAI_HOAT_DONG, "VT03", "NV03"));
 
-        quyenTheoVaiTro.put("VT01", String.join(",", Arrays.asList("tongquan", "taikhoan", "nhanvien", "vaitro")));
-        quyenTheoVaiTro.put("VT02", String.join(",", Arrays.asList("tongquan")));
+        quyenTheoVaiTro.put("VT01", String.join(",", Arrays.asList("tongquan", "taikhoan", "nhanvien", "vaitro", "sanpham", "nhacungcap", "nhanvienkho", "thongke")));
+        quyenTheoVaiTro.put("VT02", String.join(",", Arrays.asList("tongquan", "sanpham", "nhacungcap", "nhanvienkho", "thongke")));
         quyenTheoVaiTro.put("VT03", String.join(",", Arrays.asList("tongquan")));
     }
 
