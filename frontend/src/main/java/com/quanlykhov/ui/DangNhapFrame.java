@@ -34,7 +34,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
 /**
- * Man hinh dang nhap cua phan he quan tri.
+ * Man hinh dang nhap he thong quan ly kho van phong pham.
  */
 public class DangNhapFrame extends JFrame {
 
@@ -69,7 +69,6 @@ public class DangNhapFrame extends JFrame {
                 g2.setPaint(new GradientPaint(0, 0, UiTheme.PRIMARY_DARK,
                         0, getHeight(), UiTheme.PRIMARY));
                 g2.fillRect(0, 0, getWidth(), getHeight());
-                // vong tron trang tri
                 g2.setColor(new Color(255, 255, 255, 18));
                 g2.fillOval(-80, getHeight() - 260, 320, 320);
                 g2.fillOval(getWidth() - 150, -90, 260, 260);
@@ -102,13 +101,13 @@ public class DangNhapFrame extends JFrame {
 
         panel.add(Box.createVerticalGlue());
 
-        JLabel pb = new JLabel("\u2022 Phân hệ Quản trị (Admin)");
+        JLabel pb = new JLabel("\u2022 Phân hệ Quản lý & Vận hành Kho");
         pb.setFont(UiTheme.FONT_BOLD);
         pb.setForeground(Color.WHITE);
         pb.setAlignmentX(Component.LEFT_ALIGNMENT);
         panel.add(pb);
         panel.add(Box.createVerticalStrut(6));
-        JLabel pb2 = new JLabel("\u2022 Quản lý người dùng & phân quyền");
+        JLabel pb2 = new JLabel("\u2022 Quản trị, Quản lý kho & Nhân viên kho");
         pb2.setFont(UiTheme.FONT_SMALL);
         pb2.setForeground(new Color(0xBF, 0xD2, 0xE6));
         pb2.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -143,7 +142,7 @@ public class DangNhapFrame extends JFrame {
         noiDung.add(tieuDe);
         noiDung.add(Box.createVerticalStrut(6));
 
-        JLabel phuDe = new JLabel("Vui lòng đăng nhập để tiếp tục quản trị.");
+        JLabel phuDe = new JLabel("Vui lòng đăng nhập để tiếp tục làm việc.");
         phuDe.setFont(UiTheme.FONT_SUBTITLE);
         phuDe.setForeground(UiTheme.TEXT_MUTED);
         phuDe.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -223,9 +222,9 @@ public class DangNhapFrame extends JFrame {
             lblLoi.setText("Tài khoản đang bị khoá. Vui lòng liên hệ quản trị viên.");
             return;
         }
-        if (!"VT01".equals(tk.getMaVT()) && !"VT02".equals(tk.getMaVT())&& !"VT03".equals(tk.getMaVT())) {
-            ThongBao.canhBao(this, "Tài khoản này không có quyền truy cập phân hệ Quản trị (Admin).\n"
-                    + "Vui lòng dùng tài khoản quản trị viên.");
+        String maVT = tk.getMaVT() == null ? "" : tk.getMaVT().trim().toUpperCase();
+        if (!"VT01".equals(maVT) && !"VT02".equals(maVT) && !"VT03".equals(maVT)) {
+            ThongBao.canhBao(this, "Tài khoản này chưa được phân quyền truy cập hệ thống.");
             return;
         }
         PhienDangNhap.getInstance().dangNhap(tk);
