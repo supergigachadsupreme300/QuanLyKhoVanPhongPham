@@ -1,11 +1,13 @@
 package com.quanlykhov.ui;
 
 import com.quanlykhov.common.constants.AppConstants;
-import com.quanlykhov.ui.session.PhienDangNhap;
+import com.quanlykhov.common.util.ApiClient;
+import com.quanlykhov.common.util.ApiClient.KetQuaHttp;`nimport com.quanlykhov.ui.session.PhienDangNhap;
 import com.quanlykhov.ui.component.RoundedButton;
 import com.quanlykhov.ui.component.SidebarButton;
 import com.quanlykhov.common.constants.AppConstants;
-import com.quanlykhov.ui.component.ThongBao;
+import com.quanlykhov.common.util.ApiClient;
+import com.quanlykhov.common.util.ApiClient.KetQuaHttp;`nimport com.quanlykhov.ui.component.ThongBao;
 import com.quanlykhov.ui.component.UiTheme;
 import com.quanlykhov.ui.DangNhapFrame;
 import com.quanlykhov.ui.mock.DuLieuMau;
@@ -62,7 +64,7 @@ public class MainFrame extends JFrame {
 
     public MainFrame() {
         PhienDangNhap phien = PhienDangNhap.getInstance();
-        Set<String> quyen = DuLieuMau.getInstance().layQuyen(
+        Set<String> quyen = layQuyenTuBackend(
                 phien.getTaiKhoan() == null ? null : phien.getTaiKhoan().getMaVT());
         for (String[] item : TAT_CA_MENU) {
             if (quyen.contains(item[0])) {
@@ -226,7 +228,7 @@ public class MainFrame extends JFrame {
         header.add(phien, BorderLayout.EAST);
 
         vungNoiDung.setBackground(UiTheme.BG);
-        Set<String> quyen = DuLieuMau.getInstance().layQuyen(
+        Set<String> quyen = layQuyenTuBackend(
                 PhienDangNhap.getInstance().getTaiKhoan() == null ? null
                         : PhienDangNhap.getInstance().getTaiKhoan().getMaVT());
         if (quyen.contains("tongquan")) {
@@ -330,5 +332,32 @@ public class MainFrame extends JFrame {
         javax.swing.UIManager.put("TextField.font", UiTheme.FONT_BODY);
         javax.swing.UIManager.put("PasswordField.font", UiTheme.FONT_BODY);
         javax.swing.UIManager.put("TitledBorder.font", UiTheme.FONT_BOLD);
+    }
+
+    private java.util.Set<String> layQuyenTuBackend(String maVT) {
+        java.util.Set<String> set = new java.util.LinkedHashSet<String>();
+        if (maVT == null || maVT.trim().isEmpty()) {
+            return set;
+        }
+        try {
+            KetQuaHttp res = ApiClient.get("/vai-tro/" + ApiClient.encode(maVT));
+            if (res.thanhCong()) {
+                java.util.List<Object> list = ApiClient.parseArray("[" + res.body + "]");
+                if (!list.isEmpty()) {
+                    java.util.Map<String, Object> m = (java.util.Map<String, Object>) list.get(0);
+                    String q = ApiClient.str(m, "quyen");
+                    if (q != null && !q.isEmpty()) {
+                        for (String p : q.split(",")) {
+                            String t = p.trim();
+                            if (!t.isEmpty()) {
+                                set.add(t);
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return set;
     }
 }

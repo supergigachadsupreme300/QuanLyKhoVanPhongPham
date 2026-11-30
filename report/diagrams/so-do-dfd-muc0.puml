@@ -1,0 +1,28 @@
+@startuml so-do-dfd-muc0
+skinparam rectangle {
+  BackgroundColor #EEF2FF
+  BorderColor #3730A3
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
+
+rectangle "Hệ thống Quản lý Kho\nVăn Phòng Phẩm" as SYS #DBEAFE
+
+actor "Quản trị viên" as A
+actor "Quản lý kho" as QL
+actor "Nhân viên kho" as NV
+database "CSDL MySQL" as DB
+
+A --> SYS : Tài khoản, nhân viên,\nvai trò
+SYS --> A : Kết quả quản trị
+
+QL --> SYS : Sản phẩm, nhà cung cấp,\nphiếu nhập/xuất
+SYS --> QL : Tồn kho, báo cáo
+
+NV --> SYS : Phiếu nhập/xuất,\nsản phẩm
+SYS --> NV : Tồn kho, báo cáo
+
+SYS <--> DB : Dữ liệu
+@enduml

@@ -57,6 +57,9 @@ public class VaiTroController {
         if (vaiTro.getMoTa() != null) {
             vaiTro.setMoTa(vaiTro.getMoTa().trim());
         }
+        if (vaiTro.getQuyen() != null) {
+            vaiTro.setQuyen(vaiTro.getQuyen().trim());
+        }
         VaiTro daLuu = vaiTroRepository.save(vaiTro);
         return ResponseEntity.status(HttpStatus.CREATED).body(daLuu);
     }
@@ -78,6 +81,7 @@ public class VaiTroController {
         VaiTro vaiTroHienTai = ketQua.get();
         vaiTroHienTai.setTenVT(thongTinMoi.getTenVT().trim());
         vaiTroHienTai.setMoTa(thongTinMoi.getMoTa() == null ? null : thongTinMoi.getMoTa().trim());
+        vaiTroHienTai.setQuyen(thongTinMoi.getQuyen() == null ? null : thongTinMoi.getQuyen().trim());
         VaiTro daCapNhat = vaiTroRepository.save(vaiTroHienTai);
         return ResponseEntity.ok(daCapNhat);
     }

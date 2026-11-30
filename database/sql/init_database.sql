@@ -33,7 +33,8 @@ CREATE TABLE NhanVien (
 CREATE TABLE VaiTro (
     MaVT  VARCHAR(20)  PRIMARY KEY,
     TenVT VARCHAR(100) NOT NULL UNIQUE,             -- Admin, Quản lý kho, Nhân viên kho
-    MoTa  VARCHAR(255)
+    MoTa  VARCHAR(255),
+    Quyen VARCHAR(500)
 );
 
 CREATE TABLE TaiKhoan (
@@ -176,10 +177,10 @@ INSERT INTO NhanVien (MaNV, HoTen, Sdt) VALUES
 ('NV03', 'Lê Văn Cường', '0901000003'),
 ('NV04', 'Phạm Thị Dung', '0901000004');
 
-INSERT INTO VaiTro (MaVT, TenVT, MoTa) VALUES
-('VT01', 'Admin', 'Quản lý tài khoản, nhân viên và phân quyền'),
-('VT02', 'Quản lý kho', 'Quản lý sản phẩm, nhà cung cấp, phiếu nhập và thống kê'),
-('VT03', 'Nhân viên kho', 'Xem hàng hóa, lập phiếu nhập và phiếu xuất');
+INSERT INTO VaiTro (MaVT, TenVT, MoTa, Quyen) VALUES
+('VT01', 'Admin', 'Quản lý tài khoản, nhân viên và phân quyền', 'tongquan,taikhoan,nhanvien,vaitro,sanpham,nhacungcap,nhanvienkho,thongke'),
+('VT02', 'Quản lý kho', 'Quản lý sản phẩm, nhà cung cấp, phiếu nhập và thống kê', 'tongquan,sanpham,nhacungcap,nhanvienkho,thongke'),
+('VT03', 'Nhân viên kho', 'Xem hàng hóa, lập phiếu nhập và phiếu xuất', 'tongquan,nhanvienkho');
 
 -- Mat khau demo cua ca 3 tai khoan la: 123456
 -- Dang dung ma bam SHA-256. Neu code backend dung kieu bam khac (vd bcrypt)

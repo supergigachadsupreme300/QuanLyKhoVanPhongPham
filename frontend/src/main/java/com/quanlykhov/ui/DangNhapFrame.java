@@ -1,7 +1,8 @@
 package com.quanlykhov.ui;
 
 import com.quanlykhov.common.constants.AppConstants;
-import com.quanlykhov.ui.mock.DuLieuMau;
+import com.quanlykhov.common.util.ApiClient;
+import com.quanlykhov.common.util.ApiClient.KetQuaHttp;
 import com.quanlykhov.ui.model.TaiKhoan;
 import com.quanlykhov.ui.session.PhienDangNhap;
 import com.quanlykhov.ui.component.RoundedButton;
@@ -23,6 +24,9 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Window;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -168,7 +172,7 @@ public class DangNhapFrame extends JFrame {
         noiDung.add(btnDangNhap);
 
         noiDung.add(Box.createVerticalStrut(22));
-        JLabel goiY = new JLabel("<html><i>Tài khoản demo: <b>admin</b>/<b>admin123</b>, <b>kho1</b>/<b>123456</b>, <b>banhang1</b>/<b>123456</b></i></html>");
+        JLabel goiY = new JLabel("<html><i>Tài khoản demo: <b>admin</b>/<b>123456</b>, <b>quanly</b>/<b>123456</b>, <b>nhanvien</b>/<b>123456</b></i></html>");
         goiY.setFont(UiTheme.FONT_SMALL);
         goiY.setForeground(UiTheme.TEXT_MUTED);
         goiY.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -212,21 +216,50 @@ public class DangNhapFrame extends JFrame {
             lblLoi.setText("Vui lòng nhập tên đăng nhập và mật khẩu.");
             return;
         }
-        DuLieuMau kho = DuLieuMau.getInstance();
-        TaiKhoan tk = kho.dangNhap(tenDangNhap, matKhau);
-        if (tk == null) {
-            lblLoi.setText("Tên đăng nhập hoặc mật khẩu không đúng.");
-            return;
+        try {
+            String body = "{\"tenDangNhap\":\"" + escapeJson(tenDangNhap) + "\","
+                    + "\"matKhau\":\"" + escapeJson(matKhau) + "\"}";
+            KetQuaHttp res = ApiClient.post("/tai-khoan/dang-nhap", body);
+            if (!res.thanhCong()) {
+                lblLoi.setText(res.body.isBlank() ? "Tên đăng nhập hoặc mật khẩu không đúng." : res.body);
+                return;
+            }
+            List<Object> list = ApiClient.parseArray("[" + res.body + "]");
+            if (list.isEmpty()) {
+                lblLoi.setText("Đăng nhập thất bại.");
+                return;
+            }
+            Map<String, Object> m = (Map<String, Object>) list.get(0);
+            TaiKhoan tk = new TaiKhoan(
+                    ApiClient.str(m, "maTK"),
+                    ApiClient.str(m, "tenDangNhap"),
+                    ApiClient.str(m, "matKhau"),
+                    ApiClient.str(m, "trangThai"),
+                    ApiClient.str(m, "maVT"),
+                    ApiClient.str(m, "maNV"));
+            if (tk.getTrangThai() != null
+                    && !tk.getTrangThai().equals(AppConstants.TRANG_THAI_HOAT_DONG)) {
+                lblLoi.setText("Tài khoản đang bị khoá. Vui lòng liên hệ quản trị viên.");
+                return;
+            }
+            PhienDangNhap.getInstance().dangNhap(tk);
+            MainFrame mainFrame = new MainFrame();
+            mainFrame.setVisible(true);
+            dispose();
+        } catch (Exception ex) {
+            lblLoi.setText("Lỗi kết nối: " + ex.getMessage());
         }
-        if (tk.getTrangThai() != null
-                && !tk.getTrangThai().equals(AppConstants.TRANG_THAI_HOAT_DONG)) {
-            lblLoi.setText("Tài khoản đang bị khoá. Vui lòng liên hệ quản trị viên.");
-            return;
+    }
+
+    private String escapeJson(String s) {
+        if (s == null) {
+            return "";
         }
-        PhienDangNhap.getInstance().dangNhap(tk);
-        MainFrame mainFrame = new MainFrame();
-        mainFrame.setVisible(true);
-        dispose();
+        return s.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
     }
 
     /** Tien ich dong bo title. */

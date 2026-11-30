@@ -1,0 +1,39 @@
+@startuml usecase
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Quản trị viên (Admin)" as Admin
+actor "Quản lý kho" as QL
+actor "Nhân viên kho" as NV
+
+rectangle "Hệ thống Quản lý Kho Văn Phòng Phẩm" {
+  usecase "Quản lý tài khoản" as UC1
+  usecase "Quản lý nhân viên" as UC2
+  usecase "Quản lý vai trò & phân quyền" as UC3
+  usecase "Quản lý sản phẩm" as UC4
+  usecase "Quản lý nhà cung cấp" as UC5
+  usecase "Quản lý danh mục/kệ" as UC6
+  usecase "Lập phiếu nhập kho" as UC7
+  usecase "Lập phiếu xuất kho" as UC8
+  usecase "Xem/tìm kiếm hàng hóa" as UC9
+  usecase "Thống kê, báo cáo" as UC10
+  usecase "Cảnh báo tồn tối thiểu" as UC11
+}
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+
+QL --> UC4
+QL --> UC5
+QL --> UC6
+QL --> UC9
+QL --> UC10
+QL --> UC11
+
+NV --> UC4
+NV --> UC7
+NV --> UC8
+NV --> UC9
+NV --> UC10
+@enduml

@@ -1,9 +1,8 @@
 package com.quanlykhov.admin;
 
 import com.quanlykhov.common.constants.AppConstants;
-import com.quanlykhov.ui.mock.DuLieuMau;
-import com.quanlykhov.ui.model.TaiKhoan;
-import com.quanlykhov.ui.model.VaiTro;
+import com.quanlykhov.common.util.ApiClient;
+import com.quanlykhov.common.util.ApiClient.KetQuaHttp;
 import com.quanlykhov.ui.session.PhienDangNhap;
 import com.quanlykhov.ui.component.BangModel;
 import com.quanlykhov.ui.component.BarChartPanel;
@@ -20,12 +19,15 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.Map;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -36,7 +38,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 
 /**
- * Bang dieu khien tong quan (dashboard) cua phan he quan tri.
+ * Bang dieu khien tong quan (dashboard) cua phan he quan tri, du lieu tu backend.
  */
 public class TongQuanPanel extends JPanel {
 
@@ -117,37 +119,62 @@ public class TongQuanPanel extends JPanel {
     }
 
     private void taiDuLieu() {
-        DuLieuMau kho = DuLieuMau.getInstance();
-
         lblXinChao.setText("Xin chào, " + PhienDangNhap.getInstance().getHoTen() + "!");
 
-        List<TaiKhoan> dsTaiKhoan = kho.getDanhSachTaiKhoan();
+        List<Map<String, Object>> dsTaiKhoan; List<Map<String, Object>> dsNhanVien; List<Map<String, Object>> dsVaiTro;
+        try {
+            KetQuaHttp resTK = ApiClient.get("/tai-khoan");
+            dsTaiKhoan = resTK.thanhCong() ? toMapList(resTK.body) : new ArrayList<Map<String, Object>>();
+            KetQuaHttp resNV = ApiClient.get("/employees");
+            dsNhanVien = resNV.thanhCong() ? toMapList(resNV.body) : new ArrayList<Map<String, Object>>();
+            KetQuaHttp resVT = ApiClient.get("/vai-tro");
+            dsVaiTro = resVT.thanhCong() ? toMapList(resVT.body) : new ArrayList<Map<String, Object>>();
+        } catch (Exception ex) {
+            ThongBao.loi(this, "L?i t?i d? li?u: " + ex.getMessage());
+            return;
+        }
+
         int hoatDong = 0;
-        for (TaiKhoan tk : dsTaiKhoan) {
-            if (AppConstants.TRANG_THAI_HOAT_DONG.equals(tk.getTrangThai())) {
+        for (Map<String, Object> tk : dsTaiKhoan) {
+            if (AppConstants.TRANG_THAI_HOAT_DONG.equals(ApiClient.str(tk, "trangThai"))) {
                 hoatDong++;
             }
         }
         theTaiKhoan.setGiaTri(String.valueOf(dsTaiKhoan.size()));
         theHoatDong.setGiaTri(String.valueOf(hoatDong));
-        theNhanVien.setGiaTri(String.valueOf(kho.getDanhSachNhanVien().size()));
-        theVaiTro.setGiaTri(String.valueOf(kho.getDanhSachVaiTro().size()));
+        theNhanVien.setGiaTri(String.valueOf(dsNhanVien.size()));
+        theVaiTro.setGiaTri(String.valueOf(dsVaiTro.size()));
 
         LinkedHashMap<String, Integer> theoVaiTro = new LinkedHashMap<String, Integer>();
-        for (VaiTro vt : kho.getDanhSachVaiTro()) {
-            theoVaiTro.put(vt.getTenVT(), kho.demTaiKhoanTheoVaiTro(vt.getMaVT()));
+        for (Map<String, Object> vt : dsVaiTro) {
+            String maVT = ApiClient.str(vt, "maVT");
+            int dem = 0;
+            for (Map<String, Object> tk : dsTaiKhoan) {
+                if (maVT.equals(ApiClient.str(tk, "maVT"))) {
+                    dem++;
+                }
+            }
+            theoVaiTro.put(ApiClient.str(vt, "tenVT"), dem);
         }
         bieuDo.setDuLieu(theoVaiTro);
 
         modelGanDay.xoaHet();
         int batDau = Math.max(0, dsTaiKhoan.size() - 6);
         for (int i = dsTaiKhoan.size() - 1; i >= batDau; i--) {
-            TaiKhoan tk = dsTaiKhoan.get(i);
+            Map<String, Object> tk = dsTaiKhoan.get(i);
+            String maVT = ApiClient.str(tk, "maVT");
+            String tenVT = maVT;
+            for (Map<String, Object> vt : dsVaiTro) {
+                if (maVT.equals(ApiClient.str(vt, "maVT"))) {
+                    tenVT = ApiClient.str(vt, "tenVT");
+                    break;
+                }
+            }
             modelGanDay.addRow(new Object[]{
-                tk.getMaTK(),
-                tk.getTenDangNhap(),
-                kho.tenVaiTro(tk.getMaVT()),
-                tk.getTrangThai()
+                    ApiClient.str(tk, "maTK"),
+                    ApiClient.str(tk, "tenDangNhap"),
+                    tenVT,
+                    ApiClient.str(tk, "trangThai")
             });
         }
         for (int c = 0; c < bangGanDay.getColumnCount(); c++) {
@@ -155,5 +182,13 @@ public class TongQuanPanel extends JPanel {
                 bangGanDay.getColumnModel().getColumn(c).setCellRenderer(new TrangThaiRenderer());
             }
         }
+    }
+
+    private List<Map<String, Object>> toMapList(String json) {
+        List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
+        for (Object item : ApiClient.parseArray(json)) {
+            list.add((Map<String, Object>) item);
+        }
+        return list;
     }
 }

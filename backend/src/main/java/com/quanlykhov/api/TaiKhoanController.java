@@ -8,7 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -114,6 +117,48 @@ public class TaiKhoanController {
         TaiKhoan tk = ketQua.get();
         tk.setTrangThai("Hoạt động");
         return ResponseEntity.ok(taiKhoanRepository.save(tk));
+    }
+
+    @PostMapping("/dang-nhap")
+    public ResponseEntity<?> dangNhap(@RequestBody Map<String, String> body) {
+        String tenDangNhap = body == null ? null : body.get("tenDangNhap");
+        String matKhau = body == null ? null : body.get("matKhau");
+        if (tenDangNhap == null || tenDangNhap.trim().isEmpty()
+                || matKhau == null || matKhau.trim().isEmpty()) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Thiếu tên đăng nhập hoặc mật khẩu.");
+        }
+        Optional<TaiKhoan> ketQua = taiKhoanRepository.findAll().stream()
+                .filter(t -> t.getTenDangNhap() != null
+                        && t.getTenDangNhap().equalsIgnoreCase(tenDangNhap.trim()))
+                .findFirst();
+        if (!ketQua.isPresent()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Sai tên đăng nhập hoặc mật khẩu.");
+        }
+        TaiKhoan tk = ketQua.get();
+        if (tk.getTrangThai() == null || !tk.getTrangThai().trim().equalsIgnoreCase("Hoạt động")) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Tài khoản đang bị khoá.");
+        }
+        String stored = tk.getMatKhau();
+        boolean hopLe = stored != null && (stored.equals(matKhau)
+                || stored.equalsIgnoreCase(sha256(matKhau)));
+        if (!hopLe) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Sai tên đăng nhập hoặc mật khẩu.");
+        }
+        return ResponseEntity.ok(tk);
+    }
+
+    private String sha256(String input) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private String kiemTraDuLieu(TaiKhoan tk, String maTKHienTai) {

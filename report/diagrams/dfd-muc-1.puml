@@ -1,0 +1,46 @@
+@startuml dfd_level1
+skinparam rectangle {
+  BackgroundColor White
+}
+
+rectangle "1.0\nQuản lý\nngười dùng" as P1
+rectangle "2.0\nQuản lý\nhàng hóa" as P2
+rectangle "3.0\nNhập kho" as P3
+rectangle "4.0\nXuất kho" as P4
+rectangle "5.0\nBáo cáo &\nthống kê" as P5
+
+database "D1\nTài khoản,\nNhân viên,\nVai trò" as D1
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ" as D2
+database "D3\nPhiếu nhập kho" as D3
+database "D4\nPhiếu xuất kho" as D4
+
+actor "Admin" as Admin
+actor "Quản lý kho" as QL
+actor "Nhân viên kho" as NV
+
+Admin --> P1 : CRUD user/role
+P1 --> D1 : Cập nhật
+P1 --> Admin : Kết quả
+
+QL --> P2 : CRUD sản phẩm, NCC
+P2 --> D2 : Cập nhật
+P2 --> QL : Danh sách
+
+NV --> P3 : Lập phiếu nhập
+P3 --> D2 : Tăng tồn kho
+P3 --> D3 : Lưu phiếu
+P3 --> NV : Phiếu nhập
+
+NV --> P4 : Lập phiếu xuất
+P4 --> D2 : Giảm tồn kho
+P4 --> D4 : Lưu phiếu
+P4 --> NV : Phiếu xuất
+
+D1 --> P5
+D2 --> P5
+D3 --> P5
+D4 --> P5
+P5 --> Admin : Báo cáo
+P5 --> QL : Báo cáo
+P5 --> NV : Báo cáo
+@enduml

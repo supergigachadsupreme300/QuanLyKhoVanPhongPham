@@ -1,10 +1,9 @@
 package com.quanlykhov.admin;
 
 import com.quanlykhov.common.constants.AppConstants;
-import com.quanlykhov.ui.mock.DuLieuMau;
+import com.quanlykhov.common.util.ApiClient;
+import com.quanlykhov.common.util.ApiClient.KetQuaHttp;
 import com.quanlykhov.ui.model.NhanVien;
-import com.quanlykhov.ui.model.TaiKhoan;
-import com.quanlykhov.ui.model.VaiTro;
 import com.quanlykhov.ui.session.PhienDangNhap;
 import com.quanlykhov.ui.component.BangModel;
 import com.quanlykhov.ui.component.FormDialog;
@@ -34,14 +33,15 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
 /**
- * Trang quan ly tai khoan nguoi dung: them, sua, xoa, doi mat khau, phan quyen
- * (gan vai tro) va khoa/mo khoa tai khoan.
+ * Trang quan ly tai khoan nguoi dung, du lieu tai tu backend REST API.
  */
 public class TaiKhoanPanel extends JPanel {
 
     private static final int COT_TRANG_THAI = 5;
 
-    private final DuLieuMau kho = DuLieuMau.getInstance();
+    private List<Map<String, Object>> dsTaiKhoan = new ArrayList<Map<String, Object>>();
+    private List<Map<String, Object>> dsVaiTro = new ArrayList<Map<String, Object>>();
+    private List<Map<String, Object>> dsNhanVien = new ArrayList<Map<String, Object>>();
 
     private final JTextField txtTimKiem = PanelUtil.oTimKiem(220);
     private final JComboBox<String> cbVaiTro = new JComboBox<String>();
@@ -62,10 +62,6 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void khoiTaoGiaoDien() {
-        cbVaiTro.addItem("Tất cả vai trò");
-        for (VaiTro vt : kho.getDanhSachVaiTro()) {
-            cbVaiTro.addItem(vt.getMaVT() + " - " + vt.getTenVT());
-        }
         cbTrangThai.addItem("Tất cả trạng thái");
         for (String tt : AppConstants.TRANG_THAI_TAI_KHOAN) {
             cbTrangThai.addItem(tt);
@@ -170,61 +166,86 @@ public class TaiKhoanPanel extends JPanel {
     private JPanel taoChanTrang() {
         JPanel p = new JPanel(new BorderLayout());
         p.setOpaque(false);
-        lblTong.setFont(UiTheme.FONT_SMALL);
-        lblTong.setForeground(UiTheme.TEXT_MUTED);
-        p.add(lblTong, BorderLayout.WEST);
+        JLabel lblTongLocal = lblTong;
+        lblTongLocal.setFont(UiTheme.FONT_SMALL);
+        lblTongLocal.setForeground(UiTheme.TEXT_MUTED);
+        p.add(lblTongLocal, BorderLayout.WEST);
         return p;
     }
 
-    // ------------------------------------------------------------------
-    // Du lieu
-    // ------------------------------------------------------------------
-
     private void taiLaiBang() {
+        try {
+            KetQuaHttp resTK = ApiClient.get("/tai-khoan");
+            dsTaiKhoan = resTK.thanhCong() ? toMapList(resTK.body) : new ArrayList<Map<String, Object>>();
+            KetQuaHttp resVT = ApiClient.get("/vai-tro");
+            dsVaiTro = resVT.thanhCong() ? toMapList(resVT.body) : new ArrayList<Map<String, Object>>();
+            KetQuaHttp resNV = ApiClient.get("/employees");
+            dsNhanVien = resNV.thanhCong() ? toMapList(resNV.body) : new ArrayList<Map<String, Object>>();
+        } catch (Exception ex) {
+            ThongBao.loi(this, "Lỗi tải dữ liệu: " + ex.getMessage());
+            return;
+        }
+
+        // refresh vai tro combo
+        String vaiTroDangChon = cbVaiTro.getSelectedItem() == null ? null : cbVaiTro.getSelectedItem().toString();
+        cbVaiTro.removeAllItems();
+        cbVaiTro.addItem("Tất cả vai trò");
+        for (Map<String, Object> vt : dsVaiTro) {
+            cbVaiTro.addItem(ApiClient.str(vt, "maVT") + " - " + ApiClient.str(vt, "tenVT"));
+        }
+        if (vaiTroDangChon != null) {
+            for (int i = 0; i < cbVaiTro.getItemCount(); i++) {
+                if (vaiTroDangChon.equals(cbVaiTro.getItemAt(i))) {
+                    cbVaiTro.setSelectedIndex(i);
+                    break;
+                }
+            }
+        }
+
         String tuKhoa = txtTimKiem.getText();
         String maVTLoc = maVaiTroDangChon();
         String ttLoc = cbTrangThai.getSelectedIndex() <= 0 ? null : (String) cbTrangThai.getSelectedItem();
 
-        List<TaiKhoan> ds = new ArrayList<TaiKhoan>(kho.getDanhSachTaiKhoan());
+        List<Map<String, Object>> ds = new ArrayList<Map<String, Object>>(dsTaiKhoan);
         ds.sort((a, b) -> sapXep(a, b));
 
         model.xoaHet();
         int dem = 0;
-        for (TaiKhoan tk : ds) {
-            if (maVTLoc != null && !maVTLoc.equals(tk.getMaVT())) {
+        for (Map<String, Object> tk : ds) {
+            if (maVTLoc != null && !maVTLoc.equals(ApiClient.str(tk, "maVT"))) {
                 continue;
             }
-            if (ttLoc != null && !ttLoc.equals(tk.getTrangThai())) {
+            if (ttLoc != null && !ttLoc.equals(ApiClient.str(tk, "trangThai"))) {
                 continue;
             }
-            String tenNhanVien = kho.tenNhanVien(tk.getMaNV());
-            boolean khop = com.quanlykhov.common.util.StringUtil.chua(tk.getTenDangNhap(), tuKhoa)
+            String tenNhanVien = tenNhanVien(ApiClient.str(tk, "maNV"));
+            boolean khop = com.quanlykhov.common.util.StringUtil.chua(ApiClient.str(tk, "tenDangNhap"), tuKhoa)
                     || com.quanlykhov.common.util.StringUtil.chua(tenNhanVien, tuKhoa);
             if (!khop) {
                 continue;
             }
             model.addRow(new Object[]{
-                tk.getMaTK(),
-                tk.getTenDangNhap(),
-                anMatKhau(tk.getMatKhau()),
-                kho.tenVaiTro(tk.getMaVT()),
-                tenNhanVien,
-                tk.getTrangThai()
+                    ApiClient.str(tk, "maTK"),
+                    ApiClient.str(tk, "tenDangNhap"),
+                    anMatKhau(ApiClient.str(tk, "matKhau")),
+                    tenVaiTro(ApiClient.str(tk, "maVT")),
+                    tenNhanVien,
+                    ApiClient.str(tk, "trangThai")
             });
             dem++;
         }
-        lblTong.setText("Hiển thị " + dem + " / " + kho.getDanhSachTaiKhoan().size() + " tài khoản");
+        lblTong.setText("Hiển thị " + dem + " / " + dsTaiKhoan.size() + " tài khoản");
     }
 
-    private int sapXep(TaiKhoan a, TaiKhoan b) {
+    private int sapXep(Map<String, Object> a, Map<String, Object> b) {
         int kieu = cbSapXep.getSelectedIndex();
         if (kieu == 1) {
-            return a.getTenDangNhap().compareToIgnoreCase(b.getTenDangNhap());
+            return ApiClient.str(a, "tenDangNhap").compareToIgnoreCase(ApiClient.str(b, "tenDangNhap"));
         }
         if (kieu == 2) {
-            return a.getTrangThai().compareToIgnoreCase(b.getTrangThai());
+            return ApiClient.str(a, "trangThai").compareToIgnoreCase(ApiClient.str(b, "trangThai"));
         }
-        return a.getMaTK().compareTo(b.getMaTK());
+        return ApiClient.str(a, "maTK").compareTo(ApiClient.str(b, "maTK"));
     }
 
     private String maVaiTroDangChon() {
@@ -247,18 +268,73 @@ public class TaiKhoanPanel extends JPanel {
         return sb.toString();
     }
 
-    private TaiKhoan taiKhoanDangChon() {
+    private Map<String, Object> taiKhoanDangChon() {
         int row = bang.getSelectedRow();
         if (row < 0) {
             return null;
         }
         String maTK = (String) model.getValueAt(row, 0);
-        return kho.timTaiKhoan(maTK);
+        for (Map<String, Object> tk : dsTaiKhoan) {
+            if (maTK.equals(ApiClient.str(tk, "maTK"))) {
+                return tk;
+            }
+        }
+        return null;
     }
 
-    // ------------------------------------------------------------------
-    // Nghiep vu
-    // ------------------------------------------------------------------
+    private String tenNhanVien(String maNV) {
+        if (maNV == null || maNV.trim().isEmpty()) {
+            return "(Chưa gán)";
+        }
+        for (Map<String, Object> nv : dsNhanVien) {
+            if (maNV.equals(ApiClient.str(nv, "maNV"))) {
+                String hoTen = ApiClient.str(nv, "hoTen");
+                return hoTen.isEmpty() ? maNV : (maNV + " - " + hoTen);
+            }
+        }
+        return maNV;
+    }
+
+    private String tenVaiTro(String maVT) {
+        for (Map<String, Object> vt : dsVaiTro) {
+            if (maVT != null && maVT.equals(ApiClient.str(vt, "maVT"))) {
+                return ApiClient.str(vt, "tenVT");
+            }
+        }
+        return maVT == null ? "" : maVT;
+    }
+
+    private LinkedHashMap<String, String> tuyChonVaiTro() {
+        LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
+        for (Map<String, Object> vt : dsVaiTro) {
+            map.put(ApiClient.str(vt, "maVT"), ApiClient.str(vt, "maVT") + " - " + ApiClient.str(vt, "tenVT"));
+        }
+        return map;
+    }
+
+    private LinkedHashMap<String, String> tuyChonNhanVien() {
+        LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
+        map.put("", "(Chưa gán nhân viên)");
+        for (Map<String, Object> nv : dsNhanVien) {
+            map.put(ApiClient.str(nv, "maNV"), ApiClient.str(nv, "maNV") + " - " + ApiClient.str(nv, "hoTen"));
+        }
+        return map;
+    }
+
+    private String sinhMaTaiKhoan() {
+        int max = 0;
+        for (Map<String, Object> tk : dsTaiKhoan) {
+            String ma = ApiClient.str(tk, "maTK");
+            String so = ma.replaceAll("[^0-9]", "");
+            if (!so.isEmpty()) {
+                try {
+                    max = Math.max(max, Integer.parseInt(so));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        return "TK" + (max + 1);
+    }
 
     private void xuLyThem() {
         LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
@@ -270,7 +346,7 @@ public class TaiKhoanPanel extends JPanel {
         Map<String, String> ketQua = FormDialog.hien(this,
                 "Thêm tài khoản mới", "Tạo tài khoản đăng nhập và gán vai trò cho người dùng.",
                 FormDialog.ds(
-                        FormDialog.readonly("maTK", "Mã tài khoản", kho.sinhMaTaiKhoan()),
+                        FormDialog.readonly("maTK", "Mã tài khoản", sinhMaTaiKhoan()),
                         FormDialog.text("tenDangNhap", "Tên đăng nhập", "", true),
                         FormDialog.password("matKhau", "Mật khẩu", "", true),
                         FormDialog.combo("maVT", "Vai trò", vaiTroOptions, "", true),
@@ -281,20 +357,23 @@ public class TaiKhoanPanel extends JPanel {
         if (ketQua == null) {
             return;
         }
-        TaiKhoan tk = new TaiKhoan(ketQua.get("maTK"), ketQua.get("tenDangNhap"),
-                ketQua.get("matKhau"), ketQua.get("trangThai"), ketQua.get("maVT"),
-                ketQua.get("maNV"));
-        String loi = kho.themTaiKhoan(tk);
-        if (loi != null) {
-            ThongBao.loi(this, loi);
+        String body = "{\"maTK\":\"" + escapeJson(ketQua.get("maTK")) + "\","
+                + "\"tenDangNhap\":\"" + escapeJson(ketQua.get("tenDangNhap")) + "\","
+                + "\"matKhau\":\"" + escapeJson(ketQua.get("matKhau")) + "\","
+                + "\"trangThai\":\"" + escapeJson(ketQua.get("trangThai")) + "\","
+                + "\"maVT\":\"" + escapeJson(ketQua.get("maVT")) + "\","
+                + "\"maNV\":\"" + escapeJson(ketQua.get("maNV")) + "\"}";
+        KetQuaHttp res; try { res = ApiClient.post("/tai-khoan", body); } catch (Exception ex) { ThongBao.loi(this, "L?i: " + ex.getMessage()); return; }
+        if (!res.thanhCong()) {
+            ThongBao.loi(this, res.body.isBlank() ? "Thêm tài khoản thất bại." : res.body);
             return;
         }
         taiLaiBang();
-        ThongBao.thongTin(this, "Đã thêm tài khoản \"" + tk.getTenDangNhap() + "\".");
+        ThongBao.thongTin(this, "Đã thêm tài khoản \"" + ketQua.get("tenDangNhap") + "\".");
     }
 
     private void xuLySua() {
-        TaiKhoan tk = taiKhoanDangChon();
+        Map<String, Object> tk = taiKhoanDangChon();
         if (tk == null) {
             ThongBao.canhBao(this, "Vui lòng chọn một tài khoản để sửa.");
             return;
@@ -308,23 +387,27 @@ public class TaiKhoanPanel extends JPanel {
         Map<String, String> ketQua = FormDialog.hien(this,
                 "Cập nhật tài khoản", "Chỉnh sửa thông tin và phân quyền cho tài khoản.",
                 FormDialog.ds(
-                        FormDialog.readonly("maTK", "Mã tài khoản", tk.getMaTK()),
-                        FormDialog.text("tenDangNhap", "Tên đăng nhập", tk.getTenDangNhap(), true),
-                        FormDialog.password("matKhau", "Mật khẩu", tk.getMatKhau(), true),
-                        FormDialog.combo("maVT", "Vai trò", vaiTroOptions, tk.getMaVT(), true),
-                        FormDialog.combo("maNV", "Nhân viên", nhanVienOptions, tk.getMaNV(), false),
+                        FormDialog.readonly("maTK", "Mã tài khoản", ApiClient.str(tk, "maTK")),
+                        FormDialog.text("tenDangNhap", "Tên đăng nhập", ApiClient.str(tk, "tenDangNhap"), true),
+                        FormDialog.password("matKhau", "Mật khẩu", ApiClient.str(tk, "matKhau"), true),
+                        FormDialog.combo("maVT", "Vai trò", vaiTroOptions, ApiClient.str(tk, "maVT"), true),
+                        FormDialog.combo("maNV", "Nhân viên", nhanVienOptions, ApiClient.str(tk, "maNV"), false),
                         FormDialog.combo("trangThai", "Trạng thái", trangThaiOptions,
-                                tk.getTrangThai(), true)));
+                                ApiClient.str(tk, "trangThai"), true)));
 
         if (ketQua == null) {
             return;
         }
-        TaiKhoan moi = new TaiKhoan(tk.getMaTK(), ketQua.get("tenDangNhap"),
-                ketQua.get("matKhau"), ketQua.get("trangThai"), ketQua.get("maVT"),
-                ketQua.get("maNV"));
-        String loi = kho.suaTaiKhoan(moi, tk.getTenDangNhap());
-        if (loi != null) {
-            ThongBao.loi(this, loi);
+        String maTK = ApiClient.str(tk, "maTK");
+        String body = "{\"maTK\":\"" + escapeJson(maTK) + "\","
+                + "\"tenDangNhap\":\"" + escapeJson(ketQua.get("tenDangNhap")) + "\","
+                + "\"matKhau\":\"" + escapeJson(ketQua.get("matKhau")) + "\","
+                + "\"trangThai\":\"" + escapeJson(ketQua.get("trangThai")) + "\","
+                + "\"maVT\":\"" + escapeJson(ketQua.get("maVT")) + "\","
+                + "\"maNV\":\"" + escapeJson(ketQua.get("maNV")) + "\"}";
+        KetQuaHttp res; try { res = ApiClient.put("/tai-khoan/" + ApiClient.encode(maTK), body); } catch (Exception ex) { ThongBao.loi(this, "L?i: " + ex.getMessage()); return; }
+        if (!res.thanhCong()) {
+            ThongBao.loi(this, res.body.isBlank() ? "Cập nhật tài khoản thất bại." : res.body);
             return;
         }
         taiLaiBang();
@@ -332,21 +415,21 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void xuLyXoa() {
-        TaiKhoan tk = taiKhoanDangChon();
+        Map<String, Object> tk = taiKhoanDangChon();
         if (tk == null) {
             ThongBao.canhBao(this, "Vui lòng chọn một tài khoản để xoá.");
             return;
         }
-        if (tk.getTenDangNhap().equals(PhienDangNhap.getInstance().getTenDangNhap())) {
+        if (ApiClient.str(tk, "tenDangNhap").equals(PhienDangNhap.getInstance().getTenDangNhap())) {
             ThongBao.canhBao(this, "Không thể xoá tài khoản đang đăng nhập.");
             return;
         }
-        if (!ThongBao.xacNhan(this, "Bạn có chắc chắn muốn xoá tài khoản \"" + tk.getTenDangNhap() + "\"?")) {
+        if (!ThongBao.xacNhan(this, "Bạn có chắc chắn muốn xoá tài khoản \"" + ApiClient.str(tk, "tenDangNhap") + "\"?")) {
             return;
         }
-        String loi = kho.xoaTaiKhoan(tk.getMaTK());
-        if (loi != null) {
-            ThongBao.loi(this, loi);
+        KetQuaHttp res; try { res = ApiClient.delete("/tai-khoan/" + ApiClient.encode(ApiClient.str(tk, "maTK"))); } catch (Exception ex) { ThongBao.loi(this, "L?i: " + ex.getMessage()); return; }
+        if (!res.thanhCong()) {
+            ThongBao.loi(this, res.body.isBlank() ? "Xoá tài khoản thất bại." : res.body);
             return;
         }
         taiLaiBang();
@@ -354,14 +437,14 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void xuLyDoiMatKhau() {
-        TaiKhoan tk = taiKhoanDangChon();
+        Map<String, Object> tk = taiKhoanDangChon();
         if (tk == null) {
             ThongBao.canhBao(this, "Vui lòng chọn một tài khoản để đổi mật khẩu.");
             return;
         }
         while (true) {
             Map<String, String> ketQua = FormDialog.hien(this,
-                    "Đổi mật khẩu", "Đổi mật khẩu cho tài khoản \"" + tk.getTenDangNhap() + "\".",
+                    "Đổi mật khẩu", "Đổi mật khẩu cho tài khoản \"" + ApiClient.str(tk, "tenDangNhap") + "\".",
                     FormDialog.ds(
                             FormDialog.password("mk1", "Mật khẩu mới", "", true),
                             FormDialog.password("mk2", "Nhập lại mật khẩu", "", true)));
@@ -372,10 +455,15 @@ public class TaiKhoanPanel extends JPanel {
                 ThongBao.loi(this, "Mật khẩu nhập lại không khớp. Vui lòng thử lại.");
                 continue;
             }
-            tk.setMatKhau(ketQua.get("mk1"));
-            String loi = kho.suaTaiKhoan(tk);
-            if (loi != null) {
-                ThongBao.loi(this, loi);
+            String body = "{\"maTK\":\"" + escapeJson(ApiClient.str(tk, "maTK")) + "\","
+                    + "\"tenDangNhap\":\"" + escapeJson(ApiClient.str(tk, "tenDangNhap")) + "\","
+                    + "\"matKhau\":\"" + escapeJson(ketQua.get("mk1")) + "\","
+                    + "\"trangThai\":\"" + escapeJson(ApiClient.str(tk, "trangThai")) + "\","
+                    + "\"maVT\":\"" + escapeJson(ApiClient.str(tk, "maVT")) + "\","
+                    + "\"maNV\":\"" + escapeJson(ApiClient.str(tk, "maNV")) + "\"}";
+            KetQuaHttp res; try { res = ApiClient.put("/tai-khoan/" + ApiClient.encode(ApiClient.str(tk, "maTK")), body); } catch (Exception ex) { ThongBao.loi(this, "L?i: " + ex.getMessage()); return; }
+            if (!res.thanhCong()) {
+                ThongBao.loi(this, res.body.isBlank() ? "Đổi mật khẩu thất bại." : res.body);
                 return;
             }
             taiLaiBang();
@@ -385,49 +473,47 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void xuLyKhoaMoKhoa() {
-        TaiKhoan tk = taiKhoanDangChon();
+        Map<String, Object> tk = taiKhoanDangChon();
         if (tk == null) {
             ThongBao.canhBao(this, "Vui lòng chọn một tài khoản.");
             return;
         }
-        if (tk.getTenDangNhap().equals(PhienDangNhap.getInstance().getTenDangNhap())) {
+        if (ApiClient.str(tk, "tenDangNhap").equals(PhienDangNhap.getInstance().getTenDangNhap())) {
             ThongBao.canhBao(this, "Không thể tự khoá tài khoản đang đăng nhập.");
             return;
         }
-        boolean dangHoatDong = AppConstants.TRANG_THAI_HOAT_DONG.equals(tk.getTrangThai());
+        boolean dangHoatDong = AppConstants.TRANG_THAI_HOAT_DONG.equals(ApiClient.str(tk, "trangThai"));
         String hanhDong = dangHoatDong ? "khoá" : "mở khoá";
         if (!ThongBao.xacNhan(this, "Bạn có muốn " + hanhDong + " tài khoản \""
-                + tk.getTenDangNhap() + "\"?")) {
+                + ApiClient.str(tk, "tenDangNhap") + "\"?")) {
             return;
         }
-        tk.setTrangThai(dangHoatDong ? AppConstants.TRANG_THAI_KHOA : AppConstants.TRANG_THAI_HOAT_DONG);
-        String loi = kho.suaTaiKhoan(tk);
-        if (loi != null) {
-            ThongBao.loi(this, loi);
+        String endpoint = dangHoatDong ? "/khoa" : "/mo-khoa";
+        KetQuaHttp res; try { res = ApiClient.put("/tai-khoan/" + ApiClient.encode(ApiClient.str(tk, "maTK")) + endpoint, ""); } catch (Exception ex) { ThongBao.loi(this, "L?i: " + ex.getMessage()); return; }
+        if (!res.thanhCong()) {
+            ThongBao.loi(this, res.body.isBlank() ? ("Thao tác " + hanhDong + " thất bại.") : res.body);
             return;
         }
         taiLaiBang();
         ThongBao.thongTin(this, "Đã " + hanhDong + " tài khoản.");
     }
 
-    // ------------------------------------------------------------------
-    // Tuy chon cho hop thoai
-    // ------------------------------------------------------------------
-
-    private LinkedHashMap<String, String> tuyChonVaiTro() {
-        LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
-        for (VaiTro vt : kho.getDanhSachVaiTro()) {
-            map.put(vt.getMaVT(), vt.getMaVT() + " - " + vt.getTenVT());
+    private String escapeJson(String s) {
+        if (s == null) {
+            return "";
         }
-        return map;
+        return s.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
     }
 
-    private LinkedHashMap<String, String> tuyChonNhanVien() {
-        LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
-        map.put("", "(Chưa gán nhân viên)");
-        for (NhanVien nv : kho.getDanhSachNhanVien()) {
-            map.put(nv.getMaNV(), nv.getMaNV() + " - " + nv.getHoTen());
+    private List<Map<String, Object>> toMapList(String json) {
+        List<Map<String, Object>> list = new ArrayList<Map<String, Object>>();
+        for (Object item : ApiClient.parseArray(json)) {
+            list.add((Map<String, Object>) item);
         }
-        return map;
+        return list;
     }
 }

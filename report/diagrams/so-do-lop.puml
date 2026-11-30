@@ -1,0 +1,76 @@
+@startuml class_diagram
+skinparam classAttributeIconSize 0
+
+class Employee {
+  -id: String
+  -fullName: String
+  -phone: String
+  +getId()
+  +getFullName()
+  +getPhone()
+}
+
+class VaiTro {
+  -maVT: String
+  -tenVT: String
+  -moTa: String
+}
+
+class TaiKhoan {
+  -maTK: String
+  -tenDangNhap: String
+  -matKhau: String
+  -trangThai: String
+  -maVT: String
+  -maNV: String
+}
+
+class SanPham {
+  -maSP: String
+  -tenSP: String
+  -donViTinh: String
+  -sLTonKho: int
+  -sLToiThieu: int
+  -giaBan: BigDecimal
+  -trangThai: String
+}
+
+class DanhMuc {
+  -maDM: String
+  -tenDM: String
+}
+
+class NhaCC {
+  -maNCC: String
+  -tenNCC: String
+  -diaChi: String
+  -sdt: String
+  -trangThai: String
+}
+
+class PhieuNhapKho {
+  -maPN: String
+  -ngayNhap: LocalDateTime
+  -trangThai: String
+  -ghiChu: String
+  -maNV: String
+  -maNCC: String
+}
+
+class PhieuXuatKho {
+  -maPX: String
+  -ngayXuat: LocalDateTime
+  -trangThai: String
+  -ghiChu: String
+  -maNV: String
+  -maKH: String
+}
+
+TaiKhoan --> VaiTro : maVT
+TaiKhoan --> Employee : maNV
+SanPham --> DanhMuc : maDM
+SanPham --> NhaCC : maNCC
+PhieuNhapKho --> Employee : maNV
+PhieuNhapKho --> NhaCC : maNCC
+PhieuXuatKho --> Employee : maNV
+@enduml

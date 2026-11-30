@@ -1,0 +1,110 @@
+@startuml erd
+skinparam linetype ortho
+
+entity "DanhMuc" as DM {
+  *MaDM : VARCHAR(20) <<PK>>
+  TenDM : VARCHAR(100)
+}
+
+entity "KeHang" as KH {
+  *MaKe : VARCHAR(20) <<PK>>
+  TenKe : VARCHAR(100)
+  SucChuaToiDa : INT
+}
+
+entity "NhaCC" as NCC {
+  *MaNCC : VARCHAR(20) <<PK>>
+  TenNCC : VARCHAR(100)
+  DiaChi : VARCHAR(255)
+  Sdt : VARCHAR(15)
+  TrangThai : VARCHAR(50)
+}
+
+entity "NhanVien" as NV {
+  *MaNV : VARCHAR(20) <<PK>>
+  HoTen : VARCHAR(100)
+  Sdt : VARCHAR(15)
+}
+
+entity "VaiTro" as VT {
+  *MaVT : VARCHAR(20) <<PK>>
+  TenVT : VARCHAR(100)
+  MoTa : VARCHAR(255)
+}
+
+entity "TaiKhoan" as TK {
+  *MaTK : VARCHAR(20) <<PK>>
+  TenDangNhap : VARCHAR(50)
+  MatKhau : VARCHAR(255)
+  TrangThai : VARCHAR(50)
+  MaVT : VARCHAR(20) <<FK>>
+  MaNV : VARCHAR(20) <<FK>>
+}
+
+entity "SanPham" as SP {
+  *MaSP : VARCHAR(20) <<PK>>
+  TenSP : VARCHAR(100)
+  DonViTinh : VARCHAR(20)
+  SLTonKho : INT
+  SLToiThieu : INT
+  GiaBan : DECIMAL(18,2)
+  TrangThai : VARCHAR(50)
+  MaDM : VARCHAR(20) <<FK>>
+  MaNCC : VARCHAR(20) <<FK>>
+  MaKe : VARCHAR(20) <<FK>>
+}
+
+entity "KhachHang" as KHa {
+  *MaKH : VARCHAR(20) <<PK>>
+  TenKH : VARCHAR(100)
+  Sdt : VARCHAR(15)
+  DiaChi : VARCHAR(255)
+}
+
+entity "PhieuNhapKho" as PN {
+  *MaPN : VARCHAR(20) <<PK>>
+  NgayNhap : DATETIME
+  TrangThai : VARCHAR(50)
+  GhiChu : VARCHAR(255)
+  MaNV : VARCHAR(20) <<FK>>
+  MaNCC : VARCHAR(20) <<FK>>
+}
+
+entity "ChiTietPhieuNhap" as CTPN {
+  *MaPN : VARCHAR(20) <<FK>>
+  *MaSP : VARCHAR(20) <<FK>>
+  SLTheoChungTu : INT
+  SLThucNhap : INT
+  GiaNhap : DECIMAL(18,2)
+}
+
+entity "PhieuXuatKho" as PX {
+  *MaPX : VARCHAR(20) <<PK>>
+  NgayXuat : DATETIME
+  TrangThai : VARCHAR(50)
+  GhiChu : VARCHAR(255)
+  MaNV : VARCHAR(20) <<FK>>
+  MaKH : VARCHAR(20) <<FK>>
+}
+
+entity "ChiTietPhieuXuat" as CTPX {
+  *MaPX : VARCHAR(20) <<FK>>
+  *MaSP : VARCHAR(20) <<FK>>
+  SLXuat : INT
+  GiaBan : DECIMAL(18,2)
+}
+
+VT ||--o{ TK
+NV ||--o| TK
+DM ||--o{ SP
+NCC |o--o{ SP
+KH |o--o{ SP
+NV ||--o{ PN
+NCC ||--o{ PN
+PN ||--o{ CTPN
+SP ||--o{ CTPN
+NV ||--o{ PX
+KHa ||--o{ PX
+PX ||--o{ CTPX
+SP ||--o{ CTPX
+@enduml

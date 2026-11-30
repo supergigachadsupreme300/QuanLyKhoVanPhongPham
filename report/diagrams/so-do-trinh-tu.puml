@@ -1,0 +1,18 @@
+@startuml so-do-trinh-tu
+actor "Admin" as Admin
+participant "DangNhapFrame" as Login
+participant "DuLieuMau" as Mock
+participant "MainFrame" as Main
+participant "TaiKhoanPanel" as Panel
+
+Admin -> Login : nhập username/password
+Login -> Mock : dangNhap(user, pass)
+Mock --> Login : TaiKhoan
+Login -> Main : mở MainFrame
+Admin -> Main : chọn "Quản lý tài khoản"
+Main -> Panel : hiển thị panel
+Admin -> Panel : thêm tài khoản
+Panel -> Mock : themTaiKhoan(tk)
+Mock --> Panel : null/loi
+Panel --> Admin : thông báo kết quả
+@enduml
