@@ -1,24 +1,18 @@
-@startuml context
-skinparam rectangle {
-  BackgroundColor White
-}
+﻿@startuml so-do-ngu-canh
+skinparam defaultFontName "Arial"
 
-rectangle "Hệ thống Quản lý Kho\nVăn Phòng Phẩm" as System
+rectangle "0\nHệ thống Quản lý Kho\nVăn Phòng Phẩm" as SYS
 
 actor "Quản trị viên" as Admin
 actor "Quản lý kho" as QL
 actor "Nhân viên kho" as NV
-database "Cơ sở dữ liệu\nMySQL" as DB
 
-Admin --> System : Thông tin tài khoản,\nnhân viên, vai trò
-System --> Admin : Kết quả quản trị
+Admin --> SYS : Yêu cầu quản lý tài khoản,\nnhân viên, vai trò, phân quyền
+SYS --> Admin : Danh sách tài khoản, nhân viên,\nvai trò, kết quả xử lý
 
-QL --> System : Sản phẩm, nhà cung cấp,\nphiếu nhập/xuất
-System --> QL : Tồn kho, báo cáo
+QL --> SYS : Yêu cầu quản lý sản phẩm, danh mục,\nnhà cung cấp, kệ hàng, báo cáo, thống kê
+SYS --> QL : Danh sách dữ liệu,\nkết quả cập nhật, báo cáo,\ncảnh báo tồn kho
 
-NV --> System : Phiếu nhập/xuất,\nsản phẩm
-System --> NV : Tồn kho, báo cáo
-
-System --> DB : Lưu/đọc dữ liệu
-DB --> System : Dữ liệu
+NV --> SYS : Yêu cầu xem hàng hóa,\nlập/hủy phiếu nhập/xuất,\ntra cứu lịch sử, in phiếu
+SYS --> NV : Danh sách hàng hóa,\ntồn kho, kết quả lập/hủy phiếu,\nlịch sử, phiếu in
 @enduml

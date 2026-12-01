@@ -16,6 +16,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
 COPY frontend/src frontend/src
 
 ENV DISPLAY=:99
+ENV API_URL=http://backend:8080/api
 
 RUN printf '%s\n' \
 '#!/bin/bash' \
@@ -27,7 +28,7 @@ RUN printf '%s\n' \
 'for i in $(seq 1 50); do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 0.2; done' \
 'x11vnc -display :99 -auth /tmp/.Xauthority -nopw -forever -shared -bg -rfbport 5900 -xkb' \
 'websockify --web=/usr/share/novnc 6080 localhost:5900 &' \
-'exec mvn -q -pl frontend compile exec:java' \
+'exec mvn -q -pl frontend compile exec:java -Dexec.mainClass=com.quanlykhov.ui.MainFrame' \
 > /usr/local/bin/start-frontend.sh && chmod +x /usr/local/bin/start-frontend.sh
 
 EXPOSE 6080

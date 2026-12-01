@@ -1,4 +1,5 @@
-@startuml erd
+﻿@startuml so-do-erd
+skinparam defaultFontName "Arial"
 skinparam linetype ortho
 
 entity "DanhMuc" as DM {
@@ -30,6 +31,7 @@ entity "VaiTro" as VT {
   *MaVT : VARCHAR(20) <<PK>>
   TenVT : VARCHAR(100)
   MoTa : VARCHAR(255)
+  Quyen : VARCHAR(500)
 }
 
 entity "TaiKhoan" as TK {

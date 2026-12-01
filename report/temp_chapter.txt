@@ -1,0 +1,174 @@
+% ============================================================
+\chapter{Mô tả chi tiết chức năng theo vai trò}
+
+\section{Nhân viên kho}
+
+\paragraph{1. Xem được thông tin hàng hoá, số lượng.}
+Hiển thị danh sách sản phẩm, số lượng tồn kho hiện tại, đơn vị tính, giá bán và trạng thái kinh doanh.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Trang_Quan_Ly_Hang_Hoa.jpg}
+\caption{Màn hình hàng hóa - Nhân viên kho}
+\end{figure}
+
+\paragraph{2. Tìm kiếm dữ liệu hàng hoá.}
+Tìm kiếm theo tên sản phẩm, mã sản phẩm và nhà cung cấp.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Tim_Kiem_Theo_TenSP.png}
+\caption{Nhân viên kho - Tìm kiếm theo tên sản phẩm}
+\end{figure}
+
+\paragraph{3. Lọc được theo giá bán, tên sản phẩm.}
+Lọc theo khoảng giá bán, tên sản phẩm và trạng thái kinh doanh.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Tim_Kiem_Theo_Gia_Tien.png}
+\caption{Nhân viên kho - Lọc theo giá bán}
+\end{figure}
+
+\paragraph{4. Lập được phiếu xuất kho / phiếu nhập kho.}
+Chọn nhân viên, khách hàng/nhà cung cấp, thêm sản phẩm và số lượng; kiểm tra tồn kho đủ trước khi lưu.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/GIAO_DIEN_HOA_DON_NHAPXUAT.jpg}
+\caption{Màn hình lập phiếu nhập/xuất kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/THEM_HOADONNHAP.jpg}
+\caption{Nhân viên kho - Lập phiếu nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/THEM_HOADONXUAT.jpg}
+\caption{Nhân viên kho - Lập phiếu xuất kho}
+\end{figure}
+
+\paragraph{5. Cập nhật tồn kho.}
+Khi xuất kho: tồn kho giảm; khi nhập kho: tồn kho tăng. Phiếu có thể hủy và hoàn lại tồn kho.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Xuat_SP_Thanh_Cong.jpg}
+\caption{Nhân viên kho - Xuất kho thành công, tồn kho giảm}
+\end{figure}
+
+\section{Quản lý kho}
+
+\paragraph{1. Thêm, sửa, xoá sản phẩm.}
+Xóa mềm bằng cách đổi trạng thái sang ``Ngừng kinh doanh''; sản phẩm mới có tồn kho = 0.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/DS_San_Pham_Ban_Dau.png}
+\caption{Màn hình quản lý sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Them_San_Pham.png}
+\caption{Quản lý kho - Thêm sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Sua_sp.png}
+\caption{Quản lý kho - Sửa sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Xoa_sp.png}
+\caption{Quản lý kho - Xóa sản phẩm}
+\end{figure}
+
+\paragraph{2. Thêm, sửa, xoá nhà cung cấp.}
+Xóa mềm bằng cách đổi trạng thái sang ``Ngừng hợp tác''.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/ncc_bandau.png}
+\caption{Quản lý kho - Danh sách nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Them-ncc.png}
+\caption{Quản lý kho - Thêm nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Sua_ncc.png}
+\caption{Quản lý kho - Sửa nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Xoa_ncc.png}
+\caption{Quản lý kho - Xóa nhà cung cấp}
+\end{figure}
+
+\paragraph{3. Tìm kiếm, sắp xếp theo sản phẩm, theo nhà cung cấp.}
+Tìm kiếm theo tên sản phẩm/nhà cung cấp; sắp xếp theo tên, giá, tồn kho, nhà cung cấp.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Sap_xep_sp.png}
+\caption{Quản lý kho - Sắp xếp sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/sapxep_ncc.png}
+\caption{Quản lý kho - Sắp xếp nhà cung cấp}
+\end{figure}
+
+\paragraph{4. In và lưu trữ phiếu nhập kho.}
+Xuất trang HTML A4 để in, đồng thời lưu file HTML vào thư mục \texttt{phieu-nhap-luu-tru}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/giao_dien_in_phieu_nhapkho.png}
+\caption{Quản lý kho - In phiếu nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/noi_luu_phieu_da_in.png}
+\caption{Quản lý kho - Nơi lưu phiếu đã in}
+\end{figure}
+
+\paragraph{5. Xem và thống kê lịch sử nhập kho theo tuỳ chọn tháng, năm.}
+Thống kê tổng số phiếu, tổng tiền, số lượng theo nhà cung cấp, sản phẩm, tháng.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/Thongke_phieunhap_bandau.png}
+\caption{Quản lý kho - Thống kê lịch sử nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/Loc_thongke_theo_thang11_2026.png}
+\caption{Quản lý kho - Thống kê theo tháng}
+\end{figure}
+
+\section{Quản trị viên (Admin)}
+
+\paragraph{1. Quản lý tài khoản.}
+Thêm, sửa, xóa, khóa/mở khóa, đổi mật khẩu, gán vai trò.
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.88\textwidth}{\centering\vspace{1cm}Placeholder: ảnh chụp màn hình quản lý tài khoản\vspace{1cm}}}
+\caption{Màn hình quản lý tài khoản}
+\end{figure}
+
+\paragraph{2. Quản lý nhân viên.}
+Thêm, sửa, xóa hồ sơ, gán vai trò.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/employee_list.png}
+\caption{Màn hình quản lý nhân viên}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/employee_add.png}
+\caption{Quản trị viên - Thêm nhân viên}
+\end{figure}
+
+\paragraph{3. Quản lý vai trò \& phân quyền.}
+Thêm, sửa, xóa vai trò, thiết lập quyền.
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.88\textwidth}{\centering\vspace{1cm}Placeholder: ảnh chụp màn hình vai trò và phân quyền\vspace{1cm}}}
+\caption{Màn hình vai trò và phân quyền}
+\end{figure}
+
+% ============================================================

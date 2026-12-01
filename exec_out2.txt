@@ -1,0 +1,12 @@
+﻿[INFO] Scanning for projects...
+[INFO] Loaded 24695 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.quanlykhov:frontend >-----------------------
+[INFO] Building Frontend - Java Swing 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- exec:3.0.0:java (default-cli) @ frontend ---
+[WARNING] Ignoring checksum policy 'warn' contributed by repository apache.snapshots (http://repository.apache.org/snapshots) declared by a remote artifact descriptor: it would downgrade the checksum policy 'fail' of the mirror serving it; set aether.remoteRepositoryManager.rawRepositoryChecksumPolicyDowngrade=true to restore the legacy weakest-wins merge
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[WARNING] Ignoring checksum policy 'warn' contributed by repository codehaus.snapshots (http://snapshots.repository.codehaus.org) declared by a remote artifact descriptor: it would downgrade the checksum policy 'fail' of the mirror serving it; set aether.remoteRepositoryManager.rawRepositoryChecksumPolicyDowngrade=true to restore the legacy weakest-wins merge

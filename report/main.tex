@@ -3,9 +3,10 @@
 \usepackage[vietnamese]{babel}
 \usepackage{geometry}
 \geometry{margin=2.5cm}
+\usepackage{pdflscape}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
@@ -42,25 +43,19 @@ KHOA CÔNG NGHỆ THÔNG TIN \\
 Đồ án môn học: Phân tích và Thiết kế Hệ thống Thông tin \\
 Đề tài: Hệ thống Quản lý Kho Văn Phòng Phẩm \\
 \vspace{0.5cm}
-\large Thành viên nhóm \\
+\large Thành viên nhóm 3 \\
 \normalsize
 Trần Văn Quý - 3124410296 \\
-Nguyễn Thanh Danh - 3124410033 \\
-Nguyễn Dương Chí Toàn - 3124410361 \\
-Lê Vũ Đức - 3124720017
+Huỳnh Tấn Phát - 3122410292 \\
+Lê Thị Phương Trinh - 3123480082 \\
+Nguyễn Anh Thơ - 3123480069 \\
+Phan Thế Bảo - 3124410017
 }
 
 \begin{document}
 \maketitle
 \tableofcontents
 \newpage
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\textwidth]{../ImageTest/login.png}
-\caption{Màn hình đăng nhập phần hệ Admin}
-\end{figure}
-
 
 % ============================================================
 \chapter{Phần I - Trình bày báo cáo}
@@ -111,30 +106,66 @@ Phần mềm được triển khai theo hướng \textbf{nhập -- xuất kho (p
 \textbf{STT} & \textbf{MSSV} & \textbf{Họ tên} & \textbf{Khối lượng (\%)} & \textbf{Nội dung công việc} \\
 \hline
 \endhead
-1 & ............ & Sinh viên 1 & 100 & Phân tích yêu cầu, thiết kế CSDL \\
+1 & 3124410296 & Trần Văn Quý & 24 & Phân tích yêu cầu, thiết kế CSDL \\
 \hline
-2 & ............ & Sinh viên 2 & 100 & Backend REST API \\
+2 & 3122410292 & Huỳnh Tấn Phát & 19 & Backend REST API \\
 \hline
-3 & ............ & Sinh viên 3 & 100 & Frontend Admin (Swing) \\
+3 & 3123480082 & Lê Thị Phương Trinh & 19 & Frontend Admin (Swing) \\
 \hline
-4 & ............ & Sinh viên 4 & 100 & Module nhập/xuất kho \\
+4 & 3123480069 & Nguyễn Anh Thơ & 19 & Module nhập/xuất kho \\
 \hline
-5 & ............ & Sinh viên 5 & 100 & Báo cáo, kiểm thử, hướng dẫn \\
+5 & 3124410017 & Phan Thế Bảo & 19 & Báo cáo, kiểm thử, hướng dẫn \\
 \hline
 \caption{Bảng kế hoạch làm việc của nhóm}
 \end{longtable}
 
 \subsection{Sơ đồ BFD (phân rã chức năng)}
-\diagram{Sơ đồ phân rã chức năng (BFD)}{diagrams/so-do-bfd.png}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/so-do-bfd.png}
+\caption{Sơ đồ phân rã chức năng (BFD)}
+\end{figure}
 
 \subsection{Sơ đồ DFD (ngữ cảnh)}
-\diagram{Sơ đồ DFD (ngữ cảnh)}{diagrams/so-do-ngu-canh.png}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/so-do-ngu-canh.png}
+\caption{Sơ đồ DFD (ngữ cảnh)}
+\end{figure}
 
 \subsection{Luồng dữ liệu mức đỉnh}
-\diagram{Luồng dữ liệu mức đỉnh}{diagrams/so-do-dfd-muc0.png}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/so-do-dfd-muc0.png}
+\caption{Luồng dữ liệu mức đỉnh}
+\end{figure}
 
 \subsection{Luồng dữ liệu mức dưới đỉnh}
-\diagram{Luồng dữ liệu mức dưới đỉnh}{diagrams/dfd-muc-1.png}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/dfd_1_0.png}
+\caption{DFD mức dưới đỉnh - Tiến trình 1.0 Quản lý người dùng}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/dfd_2_0.png}
+\caption{DFD mức dưới đỉnh - Tiến trình 2.0 Quản lý hàng hóa}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/dfd_3_0.png}
+\caption{DFD mức dưới đỉnh - Tiến trình 3.0 Nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/dfd_4_0.png}
+\caption{DFD mức dưới đỉnh - Tiến trình 4.0 Xuất kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{diagrams/dfd_5_0.png}
+\caption{DFD mức dưới đỉnh - Tiến trình 5.0 Báo cáo và thống kê}
+\end{figure}
 
 \section{Thiết kế HTTT}
 
@@ -217,6 +248,8 @@ MaVT & VARCHAR(20) & PK & Mã vai trò \\
 TenVT & VARCHAR(100) & UNIQUE & Tên vai trò \\
 \hline
 MoTa & VARCHAR(255) & - & Mô tả quyền \\
+\hline
+Quyen & VARCHAR(500) & - & Danh sách quyền (phân quyền) \\
 \hline
 \end{tabular}
 \caption{Bảng VaiTro}
@@ -365,8 +398,6 @@ GiaBan & DECIMAL(18,2) & - & Giá bán lúc xuất \\
   \item \textbf{Giao diện Nhân viên kho:} xem/lọc hàng hóa, lập và quản lý phiếu nhập/xuất (\texttt{NhanVienKhoPanel}).
 \end{itemize}
 
-% (Đã bỏ các sơ đồ thừa theo yêu cầu)
-
 \section{Kết luận phần I}
 Hệ thống được thiết kế đáp ứng các yêu cầu quản lý kho văn phòng phẩm, với kiến trúc tách frontend/backend và cơ sở dữ liệu chuẩn hóa. Các sơ đồ và mô tả bảng là cơ sở cho phần xây dựng phần mềm ở Phần II.
 
@@ -374,7 +405,7 @@ Hệ thống được thiết kế đáp ứng các yêu cầu quản lý kho v�
 \chapter{Phần II - Xây dựng phần mềm}
 
 \section{Thiết kế và cài đặt CSDL}
-Cơ sở dữ liệu MySQL \texttt{quan\_ly\_kho} được cài đặt theo lược đồ đã thiết kế, với đầy đủ 15 bảng và dữ liệu demo. Dữ liệu mẫu gồm 3 vai trò (Admin, Nhân viên kho, Nhân viên bán hàng), 3 nhân viên, 3 tài khoản đăng nhập \texttt{admin/admin123}, \texttt{kho1/123456}, \texttt{banhang1/123456}. Mật khẩu lưu dưới dạng băm SHA-256.
+Cơ sở dữ liệu MySQL \texttt{quan\_ly\_kho} được cài đặt theo lược đồ đã thiết kế, với đầy đủ 15 bảng và dữ liệu demo. Dữ liệu mẫu gồm 3 vai trò (Admin, Nhân viên kho, Nhân viên bán hàng), 3 nhân viên, 3 tài khoản đăng nhập \texttt{admin/123456}, \texttt{quanly/123456}, \texttt{nhanvien/123456}. Mật khẩu lưu dưới dạng băm SHA-256.
 
 \section{Module - Nhập xuất kho}
 
@@ -467,6 +498,41 @@ Cảnh báo tồn tối thiểu & Liệt kê sản phẩm có tồn kho dưới 
   \item Xem lịch sử xuất kho theo ngày, tháng, năm.
 \end{enumerate}
 
+\subsection{Quy trình quản lý sản phẩm}
+\begin{enumerate}
+  \item Xem danh sách sản phẩm.
+  \item Thêm/sửa/xóa sản phẩm theo thao tác.
+  \item Xóa mềm: đổi trạng thái sang Ngừng kinh doanh.
+\end{enumerate}
+
+\subsection{Quy trình quản lý nhà cung cấp}
+\begin{enumerate}
+  \item Xem danh sách nhà cung cấp.
+  \item Thêm/sửa/xóa nhà cung cấp.
+  \item Xóa mềm: đổi trạng thái sang Ngừng hợp tác.
+\end{enumerate}
+
+\subsection{Quy trình quản lý tài khoản}
+\begin{enumerate}
+  \item Xem danh sách tài khoản.
+  \item Thêm/sửa/xóa, khóa/mở khóa, đổi mật khẩu, gán vai trò.
+\end{enumerate}
+
+\subsection{Quy trình quản lý vai trò và phân quyền}
+\begin{enumerate}
+  \item Xem danh sách vai trò.
+  \item Thêm/sửa/xóa vai trò.
+  \item Tick chức năng và lưu phân quyền.
+\end{enumerate}
+
+\subsection{Quy trình đăng nhập}
+\begin{enumerate}
+  \item Nhập tên đăng nhập và mật khẩu.
+  \item Hệ thống kiểm tra tài khoản tồn tại và trạng thái hoạt động.
+  \item Xác thực mật khẩu (so sánh trực tiếp hoặc SHA-256).
+  \item Nếu hợp lệ, tạo phiên đăng nhập và hiển thị giao diện theo vai trò.
+\end{enumerate}
+
 \section{Cài đặt Backend}
 Backend Spring Boot cung cấp REST API cho các thực thể: SanPham, DanhMuc, NhaCC, KeHang, KhachHang, Employee (NhanVien), VaiTro, TaiKhoan, PhieuNhapKho, PhieuXuatKho, PhieuKiemKe.
 
@@ -495,6 +561,8 @@ Backend Spring Boot cung cấp REST API cho các thực thể: SanPham, DanhMuc,
 /api/tai-khoan/\{maTK\}/khoa & PUT & Khóa tài khoản \\
 \hline
 /api/tai-khoan/\{maTK\}/mo-khoa & PUT & Mở khóa tài khoản \\
+\hline
+/api/tai-khoan/dang-nhap & POST & Đăng nhập \\
 \hline
 \end{tabular}
 \caption{API phần hệ Admin}
@@ -541,8 +609,8 @@ docs/CSDL_mo_ta_bang.md                   # mô tả CSDL
   \item Cài đặt MySQL, chạy script \texttt{database/sql/init\_database.sql}.
   \item Chạy backend: \texttt{cd backend \&\& mvn spring-boot:run}.
   \item Chạy frontend: \texttt{cd frontend \&\& mvn exec:java}.
-  \item Đăng nhập Admin: \texttt{admin / admin123}.
-  \item Đăng nhập nhân viên kho: \texttt{kho1 / 123456}.
+  \item Đăng nhập Admin: \texttt{admin / 123456}.
+  \item Đăng nhập nhân viên kho: \texttt{nhanvien / 123456}.
 \end{enumerate}
 
 \section{Tổng kết, ưu/nhược điểm và hướng phát triển}
@@ -556,52 +624,225 @@ docs/CSDL_mo_ta_bang.md                   # mô tả CSDL
 \chapter{Mô tả chi tiết chức năng theo vai trò}
 
 \section{Nhân viên kho}
-\begin{itemize}
-  \item Xem được thông tin hàng hoá, số lượng.
-  \item Tìm kiếm dữ liệu hàng hoá.
-  \item Lọc được theo giá bán, tên sản phẩm.
-  \item Lập được phiếu xuất kho/ phiếu nhập kho.
-  \item Lưu ý: khi xuất kho, số liệu hàng hóa trong kho sẽ giảm đi, nhập kho, số lượng hàng hóa sẽ tăng lên.
-\end{itemize}
 
+\paragraph{1. Xem được thông tin hàng hoá, số lượng.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Trang_Quan_Ly_Hang_Hoa.jpg}
 \caption{Màn hình hàng hóa - Nhân viên kho}
 \end{figure}
+Hiển thị danh sách sản phẩm, số lượng tồn kho hiện tại, đơn vị tính, giá bán và trạng thái kinh doanh.
+Gọi API: GET /api/san-pham. Hiển thị: mã, tên, đơn vị tính, tồn kho, giá bán, trạng thái.
+\begin{enumerate}
+  \item Người dùng mở màn hình hàng hóa.
+  \item Hệ thống tải danh sách sản phẩm và tồn kho từ backend.
+  \item Hiển thị thông tin: mã, tên, đơn vị tính, tồn kho, giá bán, trạng thái.
+\end{enumerate}
+
+\paragraph{2. Tìm kiếm dữ liệu hàng hoá.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Tim_Kiem_Theo_TenSP.png}
+\caption{Nhân viên kho - Tìm kiếm theo tên sản phẩm}
+\end{figure}
+Tìm kiếm theo tên sản phẩm, mã sản phẩm và nhà cung cấp.
+Gọi API: GET /api/san-pham/tim-kiem?ten=... (hoặc lọc client). Hiển thị: danh sách sản phẩm phù hợp.
+\begin{enumerate}
+  \item Nhập từ khóa tìm kiếm.
+  \item Hệ thống lọc danh sách theo tên/mã/nhà cung cấp.
+  \item Hiển thị kết quả phù hợp.
+\end{enumerate}
+
+\paragraph{3. Lọc được theo giá bán, tên sản phẩm.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Tim_Kiem_Theo_Gia_Tien.png}
+\caption{Nhân viên kho - Lọc theo giá bán}
+\end{figure}
+Lọc theo khoảng giá bán, tên sản phẩm và trạng thái kinh doanh.
+Gọi API: GET /api/san-pham/tim-kiem. Hiển thị: sản phẩm trong khoảng giá/tên/trạng thái.
+\begin{enumerate}
+  \item Chọn điều kiện lọc (khoảng giá, tên, trạng thái).
+  \item Hệ thống áp dụng bộ lọc và cập nhật danh sách.
+\end{enumerate}
+
+\paragraph{4. Lập được phiếu xuất kho / phiếu nhập kho.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{../ImageTestEmployee/GIAO_DIEN_HOA_DON_NHAPXUAT.jpg}
 \caption{Màn hình lập phiếu nhập/xuất kho}
 \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/THEM_HOADONNHAP.jpg}
+\caption{Nhân viên kho - Lập phiếu nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/THEM_HOADONXUAT.jpg}
+\caption{Nhân viên kho - Lập phiếu xuất kho}
+\end{figure}
+Chọn nhân viên, khách hàng/nhà cung cấp, thêm sản phẩm và số lượng; kiểm tra tồn kho đủ trước khi lưu.
+Gọi API: POST /api/phieu-nhap, POST /api/phieu-xuat. Hiển thị: form lập phiếu và kết quả lưu.
+\begin{enumerate}
+  \item Chọn nhân viên lập phiếu và khách hàng/nhà cung cấp.
+  \item Thêm sản phẩm, số lượng vào phiếu.
+  \item Kiểm tra tồn kho đủ và dữ liệu hợp lệ.
+  \item Lưu phiếu và chi tiết; cập nhật tồn kho.
+\end{enumerate}
+
+\paragraph{5. Cập nhật tồn kho.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTestEmployee/Xuat_SP_Thanh_Cong.jpg}
+\caption{Nhân viên kho - Xuất kho thành công, tồn kho giảm}
+\end{figure}
+Khi xuất kho: tồn kho giảm; khi nhập kho: tồn kho tăng. Phiếu có thể hủy và hoàn lại tồn kho.
+Gọi API: PUT /api/san-pham/\{maSP\}/ton-kho. Hiển thị: tồn kho mới của sản phẩm.
+\begin{enumerate}
+  \item Lưu phiếu thành công, hệ thống tăng/giảm tồn kho.
+  \item Nếu hủy phiếu, hoàn lại tồn kho tương ứng.
+\end{enumerate}
 
 \section{Quản lý kho}
-\begin{itemize}
-  \item Thêm, sửa, xoá sản phẩm.
-  \item Thêm, sửa, xoá nhà cung cấp.
-  \item Tìm kiếm, sắp xếp theo sản phẩm, theo nhà cung cấp.
-  \item In và lưu trữ phiếu nhập kho.
-  \item Xem và thống kê lịch sử nhập kho theo tuỳ chọn tháng, năm.
-\end{itemize}
 
+\paragraph{1. Thêm, sửa, xoá sản phẩm.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/DS_San_Pham_Ban_Dau.png}
 \caption{Màn hình quản lý sản phẩm}
 \end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Them_San_Pham.png}
+\caption{Quản lý kho - Thêm sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Sua_sp.png}
+\caption{Quản lý kho - Sửa sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Xoa_sp.png}
+\caption{Quản lý kho - Xóa sản phẩm}
+\end{figure}
+Xóa mềm bằng cách đổi trạng thái sang ``Ngừng kinh doanh''; sản phẩm mới có tồn kho = 0.
+Gọi API: GET/POST/PUT/DELETE /api/san-pham. Hiển thị: danh sách sản phẩm và trạng thái.
+\begin{enumerate}
+  \item Xem danh sách sản phẩm.
+  \item Thêm/sửa/xóa sản phẩm theo thao tác.
+  \item Xóa mềm: đổi trạng thái sang Ngừng kinh doanh.
+\end{enumerate}
+
+\paragraph{2. Thêm, sửa, xoá nhà cung cấp.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/ncc_bandau.png}
+\caption{Quản lý kho - Danh sách nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Them-ncc.png}
+\caption{Quản lý kho - Thêm nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Sua_ncc.png}
+\caption{Quản lý kho - Sửa nhà cung cấp}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/Xoa_ncc.png}
+\caption{Quản lý kho - Xóa nhà cung cấp}
+\end{figure}
+Xóa mềm bằng cách đổi trạng thái sang ``Ngừng hợp tác''.
+Gọi API: GET/POST/PUT/DELETE /api/nha-cung-cap. Hiển thị: danh sách nhà cung cấp.
+\begin{enumerate}
+  \item Xem danh sách nhà cung cấp.
+  \item Thêm/sửa/xóa nhà cung cấp.
+  \item Xóa mềm: đổi trạng thái sang Ngừng hợp tác.
+\end{enumerate}
+
+\paragraph{3. Tìm kiếm, sắp xếp theo sản phẩm, theo nhà cung cấp.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlysp/Sap_xep_sp.png}
+\caption{Quản lý kho - Sắp xếp sản phẩm}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/quanlyncc/sapxep_ncc.png}
+\caption{Quản lý kho - Sắp xếp nhà cung cấp}
+\end{figure}
+Tìm kiếm theo tên sản phẩm/nhà cung cấp; sắp xếp theo tên, giá, tồn kho, nhà cung cấp.
+Gọi API: GET /api/san-pham/tim-kiem, /api/nha-cung-cap/tim-kiem. Hiển thị: danh sách đã lọc/sắp xếp.
+\begin{enumerate}
+  \item Nhập từ khóa tìm kiếm.
+  \item Chọn tiêu chí sắp xếp.
+  \item Hệ thống lọc và sắp xếp danh sách.
+\end{enumerate}
+
+\paragraph{4. In và lưu trữ phiếu nhập kho.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/giao_dien_in_phieu_nhapkho.png}
+\caption{Quản lý kho - In phiếu nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/noi_luu_phieu_da_in.png}
+\caption{Quản lý kho - Nơi lưu phiếu đã in}
+\end{figure}
+Xuất trang HTML A4 để in, đồng thời lưu file HTML vào thư mục \texttt{phieu-nhap-luu-tru}.
+Gọi API: GET /api/phieu-nhap/\{maPN\}/in. Hiển thị: trang in HTML A4.
+\begin{enumerate}
+  \item Chọn phiếu nhập cần in.
+  \item Hệ thống tạo trang HTML A4.
+  \item In phiếu và lưu bản sao vào thư mục lưu trữ.
+\end{enumerate}
+
+\paragraph{5. Xem và thống kê lịch sử nhập kho theo tuỳ chọn tháng, năm.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/Thongke_phieunhap_bandau.png}
+\caption{Quản lý kho - Thống kê lịch sử nhập kho}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/quanlykho/xem_in_phieunhap/Loc_thongke_theo_thang11_2026.png}
+\caption{Quản lý kho - Thống kê theo tháng}
+\end{figure}
+Thống kê tổng số phiếu, tổng tiền, số lượng theo nhà cung cấp, sản phẩm, tháng.
+Gọi API: GET /api/phieu-nhap/lich-su, /api/phieu-nhap/thong-ke. Hiển thị: báo cáo thống kê.
+\begin{enumerate}
+  \item Chọn tháng/năm, nhà cung cấp, sản phẩm.
+  \item Hệ thống tổng hợp dữ liệu.
+  \item Hiển thị báo cáo thống kê.
+\end{enumerate}
 
 \section{Quản trị viên (Admin)}
-\begin{itemize}
-  \item Quản lý tài khoản: thêm, sửa, xóa, khóa/mở khóa, đổi mật khẩu, gán vai trò.
-  \item Quản lý nhân viên: thêm, sửa, xóa hồ sơ, gán vai trò.
-  \item Quản lý vai trò \& phân quyền: thêm, sửa, xóa vai trò, thiết lập quyền.
-\end{itemize}
 
 \begin{figure}[H]
 \centering
-\fbox{\parbox{0.88\textwidth}{\centering\vspace{1cm}Placeholder: ảnh chụp màn hình quản lý tài khoản\vspace{1cm}}}
+\includegraphics[width=0.92\textwidth]{../ImageTest/login.png}
+\caption{Màn hình đăng nhập phần hệ Admin}
+\end{figure}
+
+\paragraph{1. Quản lý tài khoản.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{quanlytaikhoan.png}
 \caption{Màn hình quản lý tài khoản}
 \end{figure}
+Thêm, sửa, xóa, khóa/mở khóa, đổi mật khẩu, gán vai trò.
+Gọi API: GET/POST/PUT/DELETE /api/tai-khoan. Hiển thị: danh sách tài khoản.
+\begin{enumerate}
+  \item Xem danh sách tài khoản.
+  \item Thêm/sửa/xóa, khóa/mở khóa, đổi mật khẩu, gán vai trò.
+\end{enumerate}
+
+\paragraph{2. Quản lý nhân viên.}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{../ImageTest/employee_list.png}
@@ -609,9 +850,29 @@ docs/CSDL_mo_ta_bang.md                   # mô tả CSDL
 \end{figure}
 \begin{figure}[H]
 \centering
-\fbox{\parbox{0.88\textwidth}{\centering\vspace{1cm}Placeholder: ảnh chụp màn hình vai trò và phân quyền\vspace{1cm}}}
+\includegraphics[width=0.92\textwidth]{../ImageTest/employee_add.png}
+\caption{Quản trị viên - Thêm nhân viên}
+\end{figure}
+Thêm, sửa, xóa hồ sơ, gán vai trò.
+Gọi API: GET/POST/PUT/DELETE /api/employees. Hiển thị: danh sách nhân viên.
+\begin{enumerate}
+  \item Xem danh sách nhân viên.
+  \item Thêm/sửa/xóa hồ sơ và gán vai trò.
+\end{enumerate}
+
+\paragraph{3. Quản lý vai trò \& phân quyền.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{vaitrovaphanquyen.png}
 \caption{Màn hình vai trò và phân quyền}
 \end{figure}
+Thêm, sửa, xóa vai trò, thiết lập quyền.
+Gọi API: GET/POST/PUT/DELETE /api/vai-tro. Hiển thị: danh sách vai trò và phân quyền.
+\begin{enumerate}
+  \item Xem danh sách vai trò.
+  \item Thêm/sửa/xóa vai trò.
+  \item Tick chức năng và lưu phân quyền.
+\end{enumerate}
 
 % ============================================================
 \chapter{Bảng API tổng hợp}
@@ -657,6 +918,8 @@ docs/CSDL_mo_ta_bang.md                   # mô tả CSDL
 \hline
 /api/tai-khoan/\{id\}/mo-khoa & PUT & Mở khóa tài khoản \\
 \hline
+/api/tai-khoan/dang-nhap & POST & Đăng nhập \\
+\hline
 /api/phieu-nhap & GET/POST & Lập/hủy phiếu nhập \\
 \hline
 /api/phieu-nhap/\{maPN\} & GET & Chi tiết phiếu nhập \\
@@ -698,4 +961,3 @@ java -jar plantuml.jar report/diagrams/*.puml
 \end{verbatim}
 
 \end{document}
-}

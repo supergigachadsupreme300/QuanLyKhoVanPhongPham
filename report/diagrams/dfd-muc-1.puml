@@ -1,46 +1,127 @@
-@startuml dfd_level1
+﻿@startuml dfd-muc-1
+skinparam defaultFontName "Arial"
 skinparam rectangle {
   BackgroundColor White
 }
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #047857
+}
 
-rectangle "1.0\nQuản lý\nngười dùng" as P1
-rectangle "2.0\nQuản lý\nhàng hóa" as P2
-rectangle "3.0\nNhập kho" as P3
-rectangle "4.0\nXuất kho" as P4
-rectangle "5.0\nBáo cáo &\nthống kê" as P5
-
-database "D1\nTài khoản,\nNhân viên,\nVai trò" as D1
-database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ" as D2
-database "D3\nPhiếu nhập kho" as D3
-database "D4\nPhiếu xuất kho" as D4
-
-actor "Admin" as Admin
+actor "Quản trị viên" as Admin
 actor "Quản lý kho" as QL
 actor "Nhân viên kho" as NV
 
-Admin --> P1 : CRUD user/role
-P1 --> D1 : Cập nhật
-P1 --> Admin : Kết quả
+rectangle "1.1\nQuản lý\ntài khoản" as P11
+rectangle "1.2\nQuản lý\nnhân viên" as P12
+rectangle "1.3\nQuản lý\nvai trò" as P13
 
-QL --> P2 : CRUD sản phẩm, NCC
-P2 --> D2 : Cập nhật
-P2 --> QL : Danh sách
+rectangle "2.1\nQuản lý\nsản phẩm" as P21
+rectangle "2.2\nQuản lý\ndanh mục" as P22
+rectangle "2.3\nQuản lý\nnhà cung cấp" as P23
+rectangle "2.4\nQuản lý\nkệ hàng" as P24
 
-NV --> P3 : Lập phiếu nhập
-P3 --> D2 : Tăng tồn kho
-P3 --> D3 : Lưu phiếu
-P3 --> NV : Phiếu nhập
+rectangle "3.1\nLập phiếu\nnhập" as P31
+rectangle "3.2\nCập nhật\ntồn kho nhập" as P32
+rectangle "3.3\nTra cứu\nlịch sử nhập" as P33
+rectangle "3.4\nIn và lưu\nphiếu nhập" as P34
+rectangle "3.5\nHủy phiếu\nnhập" as P35
 
-NV --> P4 : Lập phiếu xuất
-P4 --> D2 : Giảm tồn kho
-P4 --> D4 : Lưu phiếu
-P4 --> NV : Phiếu xuất
+rectangle "4.1\nLập phiếu\nxuất" as P41
+rectangle "4.2\nCập nhật\ntồn kho xuất" as P42
+rectangle "4.3\nTra cứu\nlịch sử xuất" as P43
+rectangle "4.4\nHủy phiếu\nxuất" as P44
 
-D1 --> P5
-D2 --> P5
-D3 --> P5
-D4 --> P5
-P5 --> Admin : Báo cáo
-P5 --> QL : Báo cáo
-P5 --> NV : Báo cáo
+rectangle "5.1\nBáo cáo\ntồn kho" as P51
+rectangle "5.2\nBáo cáo\nnhập/xuất" as P52
+rectangle "5.3\nCảnh báo\ntồn tối thiểu" as P53
+
+database "D1\nTài khoản,\nNhân viên,\nVai trò" as D1
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+database "D3\nPhiếu nhập kho" as D3
+database "D4\nPhiếu xuất kho" as D4
+
+Admin --> P11 : Yêu cầu quản lý tài khoản
+P11 --> D1 : Ghi tài khoản
+D1 --> P11 : Đọc tài khoản
+P11 --> Admin : Kết quả tài khoản
+
+Admin --> P12 : Yêu cầu quản lý nhân viên
+P12 --> D1 : Ghi nhân viên
+D1 --> P12 : Đọc nhân viên
+P12 --> Admin : Kết quả nhân viên
+
+Admin --> P13 : Yêu cầu quản lý vai trò,\nphân quyền
+P13 --> D1 : Ghi vai trò
+D1 --> P13 : Đọc vai trò
+P13 --> Admin : Kết quả vai trò
+
+QL --> P21 : Yêu cầu quản lý sản phẩm
+P21 --> D2 : Ghi sản phẩm
+D2 --> P21 : Đọc sản phẩm
+P21 --> QL : Kết quả sản phẩm
+
+QL --> P22 : Yêu cầu quản lý danh mục
+P22 --> D2 : Ghi danh mục
+D2 --> P22 : Đọc danh mục
+P22 --> QL : Kết quả danh mục
+
+QL --> P23 : Yêu cầu quản lý nhà cung cấp
+P23 --> D2 : Ghi nhà cung cấp
+D2 --> P23 : Đọc nhà cung cấp
+P23 --> QL : Kết quả nhà cung cấp
+
+QL --> P24 : Yêu cầu quản lý kệ hàng
+P24 --> D2 : Ghi kệ hàng
+D2 --> P24 : Đọc kệ hàng
+P24 --> QL : Kết quả kệ hàng
+
+NV --> P31 : Thông tin lập phiếu nhập
+P31 --> D2 : Đọc thông tin sản phẩm
+P31 --> D3 : Ghi phiếu nhập và chi tiết
+P31 --> P32 : Yêu cầu cập nhật tồn kho
+P32 --> D2 : Cập nhật số lượng tồn kho
+P31 --> NV : Kết quả lập phiếu nhập
+
+NV --> P33 : Yêu cầu tra cứu lịch sử nhập
+D3 --> P33 : Đọc phiếu nhập
+P33 --> NV : Danh sách lịch sử nhập
+
+NV --> P34 : Yêu cầu in phiếu nhập
+D3 --> P34 : Đọc phiếu nhập
+P34 --> NV : Phiếu nhập HTML
+
+NV --> P35 : Yêu cầu hủy phiếu nhập
+P35 --> D3 : Đọc và cập nhật trạng thái phiếu
+P35 --> D2 : Hoàn lại số lượng tồn kho
+P35 --> NV : Kết quả hủy phiếu nhập
+
+NV --> P41 : Thông tin lập phiếu xuất
+P41 --> D2 : Đọc sản phẩm và tồn kho
+P41 --> D4 : Ghi phiếu xuất và chi tiết
+P41 --> P42 : Yêu cầu cập nhật tồn kho
+P42 --> D2 : Cập nhật số lượng tồn kho
+P41 --> NV : Kết quả lập phiếu xuất
+
+NV --> P43 : Yêu cầu tra cứu lịch sử xuất
+D4 --> P43 : Đọc phiếu xuất
+P43 --> NV : Danh sách lịch sử xuất
+
+NV --> P44 : Yêu cầu hủy phiếu xuất
+P44 --> D4 : Đọc và cập nhật trạng thái phiếu
+P44 --> D2 : Hoàn lại số lượng tồn kho
+P44 --> NV : Kết quả hủy phiếu xuất
+
+D2 --> P51 : Đọc dữ liệu tồn kho
+P51 --> QL : Báo cáo tồn kho
+P51 --> NV : Báo cáo tồn kho
+
+D3 --> P52 : Đọc dữ liệu nhập kho
+D4 --> P52 : Đọc dữ liệu xuất kho
+P52 --> QL : Báo cáo nhập/xuất
+P52 --> NV : Báo cáo nhập/xuất
+
+D2 --> P53 : Đọc tồn kho và ngưỡng tối thiểu
+P53 --> QL : Cảnh báo tồn kho tối thiểu
+P53 --> NV : Cảnh báo tồn kho tối thiểu
 @enduml

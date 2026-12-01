@@ -1,0 +1,28 @@
+﻿docker :  Network httt_default Creating 
+At line:1 char:21
++ cd D:\schools\HTTT; docker compose up -d 2>&1 | Out-File -FilePath up ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network httt_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Volume httt_mysql_data Creating 
+ Volume httt_mysql_data Creating 
+ Network httt_default Creating 
+ Volume httt_mysql_data Created 
+ Volume httt_mysql_data Created 
+ Network httt_default Created 
+ Network httt_default Created 
+ Container quanlykho-mysql Creating 
+ Container quanlykho-mysql Created 
+ Container quanlykho-backend Creating 
+ Container quanlykho-backend Created 
+ Container quanlykho-frontend Creating 
+ Container quanlykho-frontend Created 
+ Container quanlykho-mysql Starting 
+ Container quanlykho-mysql Started 
+ Container quanlykho-mysql Waiting 
+ Container quanlykho-mysql Healthy 
+ Container quanlykho-backend Starting 
+ Container quanlykho-backend Started 
+ Container quanlykho-frontend Starting 
+ Container quanlykho-frontend Started 

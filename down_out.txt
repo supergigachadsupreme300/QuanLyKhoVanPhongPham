@@ -1,0 +1,22 @@
+﻿docker :  Container quanlykho-frontend Stopping 
+At line:1 char:21
++ cd D:\schools\HTTT; docker compose down -v 2>&1 | Out-File -FilePath  ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container quanlykho-frontend Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container quanlykho-frontend Stopped 
+ Container quanlykho-frontend Removing 
+ Container quanlykho-frontend Removed 
+ Container quanlykho-backend Stopping 
+ Container quanlykho-backend Stopped 
+ Container quanlykho-backend Removing 
+ Container quanlykho-backend Removed 
+ Container quanlykho-mysql Stopping 
+ Container quanlykho-mysql Stopped 
+ Container quanlykho-mysql Removing 
+ Container quanlykho-mysql Removed 
+ Volume httt_mysql_data Removing 
+ Network httt_default Removing 
+ Volume httt_mysql_data Removed 
+ Network httt_default Removed 

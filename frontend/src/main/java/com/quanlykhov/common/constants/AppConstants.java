@@ -13,9 +13,9 @@ public final class AppConstants {
     public static final String APP_VERSION = "1.0.0";
     public static final String APP_FOOTER = "Đồ án Phân tích & Thiết kế HTTT - Trường Đại học Sài Gòn";
 
-    public static final String TRANG_THAI_HOAT_DONG = "Hoạt động";
-    public static final String TRANG_THAI_KHOA = "Khoá";
-    public static final String TRANG_THAI_NGUNG = "Ngừng hợp tác";
+    public static final String TRANG_THAI_HOAT_DONG = "Hoat dong";
+    public static final String TRANG_THAI_KHOA = "Khoa";
+    public static final String TRANG_THAI_NGUNG = "Ngung hop tac";
 
     public static final String[] TRANG_THAI_TAI_KHOAN = {
         TRANG_THAI_HOAT_DONG, TRANG_THAI_KHOA

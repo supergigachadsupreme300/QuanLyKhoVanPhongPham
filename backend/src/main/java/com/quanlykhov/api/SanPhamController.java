@@ -132,9 +132,9 @@ public class SanPhamController {
             sanPhamMoi.setSlToiThieu(10);
         }
 
-        // Sản phẩm mới luôn có tồn kho = 0 và trạng thái "Đang kinh doanh"
+        // Sản phẩm mới luôn có tồn kho = 0 và trạng thái "Dang kinh doanh"
         sanPhamMoi.setSlTonKho(0);
-        sanPhamMoi.setTrangThai("Đang kinh doanh");
+        sanPhamMoi.setTrangThai("Dang kinh doanh");
 
         // Lưu vào cơ sở dữ liệu, bắt lỗi nếu mã danh mục/nhà cung cấp/kệ không tồn tại
         try {
@@ -184,7 +184,7 @@ public class SanPhamController {
         }
     }
 
-    // Xử lý yêu cầu DELETE /api/san-pham/{maSP}: xóa mềm sản phẩm (đổi trạng thái sang "Ngừng kinh doanh")
+    // Xử lý yêu cầu DELETE /api/san-pham/{maSP}: xóa mềm sản phẩm (đổi trạng thái sang "Ngung kinh doanh")
     @DeleteMapping("/{maSP}")
     public ResponseEntity<?> deleteSanPham(@PathVariable String maSP) {
         Optional<SanPham> ketQua = sanPhamRepository.findById(maSP);
@@ -193,16 +193,16 @@ public class SanPhamController {
         }
 
         SanPham sanPhamHienTai = ketQua.get();
-        if ("Ngừng kinh doanh".equals(sanPhamHienTai.getTrangThai())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Sản phẩm đã ở trạng thái Ngừng kinh doanh!");
+        if ("Ngung kinh doanh".equals(sanPhamHienTai.getTrangThai())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Sản phẩm đã ở trạng thái Ngung kinh doanh!");
         }
 
-        sanPhamHienTai.setTrangThai("Ngừng kinh doanh");
+        sanPhamHienTai.setTrangThai("Ngung kinh doanh");
         SanPham daLuu = sanPhamRepository.save(sanPhamHienTai);
         return ResponseEntity.ok(daLuu);
     }
 
-    // Xử lý yêu cầu PUT /api/san-pham/{maSP}/khoi-phuc: khôi phục sản phẩm về trạng thái "Đang kinh doanh"
+    // Xử lý yêu cầu PUT /api/san-pham/{maSP}/khoi-phuc: khôi phục sản phẩm về trạng thái "Dang kinh doanh"
     @PutMapping("/{maSP}/khoi-phuc")
     public ResponseEntity<?> restoreSanPham(@PathVariable String maSP) {
         Optional<SanPham> ketQua = sanPhamRepository.findById(maSP);
@@ -211,11 +211,11 @@ public class SanPhamController {
         }
 
         SanPham sanPhamHienTai = ketQua.get();
-        if ("Đang kinh doanh".equals(sanPhamHienTai.getTrangThai())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Sản phẩm đang ở trạng thái Đang kinh doanh!");
+        if ("Dang kinh doanh".equals(sanPhamHienTai.getTrangThai())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Sản phẩm đang ở trạng thái Dang kinh doanh!");
         }
 
-        sanPhamHienTai.setTrangThai("Đang kinh doanh");
+        sanPhamHienTai.setTrangThai("Dang kinh doanh");
         SanPham daLuu = sanPhamRepository.save(sanPhamHienTai);
         return ResponseEntity.ok(daLuu);
     }

@@ -1,0 +1,1 @@
+SELECT HEX(TenNCC) FROM quan_ly_kho.NhaCC LIMIT 1;

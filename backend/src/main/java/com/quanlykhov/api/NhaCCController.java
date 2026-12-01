@@ -41,8 +41,8 @@ public class NhaCCController {
 
         // Kiểm tra giá trị trangThai nếu được gửi lên
         if (trangThai != null && !trangThai.trim().isEmpty()) {
-            if (!"Hoạt động".equals(trangThai) && !"Ngừng hợp tác".equals(trangThai)) {
-                return ResponseEntity.badRequest().body("Tham số trangThai không hợp lệ! Chỉ nhận: Hoạt động, Ngừng hợp tác.");
+            if (!"Hoat dong".equals(trangThai) && !"Ngung hop tac".equals(trangThai)) {
+                return ResponseEntity.badRequest().body("Tham số trangThai không hợp lệ! Chỉ nhận: Hoat dong, Ngung hop tac.");
             }
         } else {
             trangThai = null;
@@ -110,8 +110,8 @@ public class NhaCCController {
             return ResponseEntity.status(HttpStatus.CONFLICT).body("Mã nhà cung cấp đã tồn tại!");
         }
 
-        // Nhà cung cấp mới luôn có trạng thái "Hoạt động"
-        nhaCCMoi.setTrangThai("Hoạt động");
+        // Nhà cung cấp mới luôn có trạng thái "Hoat dong"
+        nhaCCMoi.setTrangThai("Hoat dong");
 
         NhaCC daLuu = nhaCCRepository.save(nhaCCMoi);
         return ResponseEntity.status(HttpStatus.CREATED).body(daLuu);
@@ -143,7 +143,7 @@ public class NhaCCController {
         return ResponseEntity.ok(daCapNhat);
     }
 
-    // Xử lý yêu cầu DELETE /api/nha-cung-cap/{maNCC}: xóa mềm nhà cung cấp (đổi trạng thái sang "Ngừng hợp tác")
+    // Xử lý yêu cầu DELETE /api/nha-cung-cap/{maNCC}: xóa mềm nhà cung cấp (đổi trạng thái sang "Ngung hop tac")
     @DeleteMapping("/{maNCC}")
     public ResponseEntity<?> deleteNhaCC(@PathVariable String maNCC) {
         Optional<NhaCC> ketQua = nhaCCRepository.findById(maNCC);
@@ -152,16 +152,16 @@ public class NhaCCController {
         }
 
         NhaCC nhaCCHienTai = ketQua.get();
-        if ("Ngừng hợp tác".equals(nhaCCHienTai.getTrangThai())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Nhà cung cấp đã ở trạng thái Ngừng hợp tác!");
+        if ("Ngung hop tac".equals(nhaCCHienTai.getTrangThai())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Nhà cung cấp đã ở trạng thái Ngung hop tac!");
         }
 
-        nhaCCHienTai.setTrangThai("Ngừng hợp tác");
+        nhaCCHienTai.setTrangThai("Ngung hop tac");
         NhaCC daLuu = nhaCCRepository.save(nhaCCHienTai);
         return ResponseEntity.ok(daLuu);
     }
 
-    // Xử lý yêu cầu PUT /api/nha-cung-cap/{maNCC}/khoi-phuc: khôi phục nhà cung cấp về trạng thái "Hoạt động"
+    // Xử lý yêu cầu PUT /api/nha-cung-cap/{maNCC}/khoi-phuc: khôi phục nhà cung cấp về trạng thái "Hoat dong"
     @PutMapping("/{maNCC}/khoi-phuc")
     public ResponseEntity<?> restoreNhaCC(@PathVariable String maNCC) {
         Optional<NhaCC> ketQua = nhaCCRepository.findById(maNCC);
@@ -170,11 +170,11 @@ public class NhaCCController {
         }
 
         NhaCC nhaCCHienTai = ketQua.get();
-        if ("Hoạt động".equals(nhaCCHienTai.getTrangThai())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body("Nhà cung cấp đang ở trạng thái Hoạt động!");
+        if ("Hoat dong".equals(nhaCCHienTai.getTrangThai())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Nhà cung cấp đang ở trạng thái Hoat dong!");
         }
 
-        nhaCCHienTai.setTrangThai("Hoạt động");
+        nhaCCHienTai.setTrangThai("Hoat dong");
         NhaCC daLuu = nhaCCRepository.save(nhaCCHienTai);
         return ResponseEntity.ok(daLuu);
     }

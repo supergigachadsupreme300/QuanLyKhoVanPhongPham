@@ -1,0 +1,64 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Báo cáo đồ án PTTK HTTT}
+
+\newcommand{\diagram}[2]{%
+  \begin{figure}[H]
+  \centering
+  \IfFileExists{#2}{%
+    \includegraphics[width=0.92\textwidth]{#2}%
+  }{%
+    \fbox{\parbox{0.88\textwidth}{\centering\vspace{1cm}%
+      \textit{Placeholder: chưa có ảnh. Render file PlantUML tương ứng rồi đặt tại \texttt{#2}.}%
+      \vspace{1cm}}}%
+  }
+  \caption{#1}
+  \label{fig:#2}
+  \end{figure}
+}
+
+\title{TRƯỜNG ĐẠI HỌC SÀI GÒN \\
+KHOA CÔNG NGHỆ THÔNG TIN \\
+---------------o0o--------------- \\
+\IfFileExists{logo_sgu.png}{\includegraphics[width=3cm]{logo_sgu.png}\\}{} 
+Đồ án môn học: Phân tích và Thiết kế Hệ thống Thông tin \\
+Đề tài: Hệ thống Quản lý Kho Văn Phòng Phẩm \\
+\vspace{0.5cm}
+\large Thành viên nhóm \\
+\normalsize
+Trần Văn Quý - 3124410296 \\
+Nguyễn Thanh Danh - 3124410033 \\
+Nguyễn Dương Chí Toàn - 3124410361 \\
+Lê Vũ Đức - 3124720017
+}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../ImageTest/login.png}
+\caption{Màn hình đăng nhập phần hệ Admin}
+\end{figure}
+
+

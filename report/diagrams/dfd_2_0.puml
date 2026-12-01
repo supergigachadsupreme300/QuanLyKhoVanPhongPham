@@ -1,0 +1,32 @@
+@startuml dfd_2_0
+skinparam defaultFontName "Arial"
+
+actor "Quản lý kho" as QL
+
+rectangle "2.1\nQuản lý\nsản phẩm" as P21
+rectangle "2.2\nQuản lý\ndanh mục" as P22
+rectangle "2.3\nQuản lý\nnhà cung cấp" as P23
+rectangle "2.4\nQuản lý\nkệ hàng" as P24
+
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+
+QL --> P21 : Yêu cầu quản lý sản phẩm
+P21 --> D2 : Ghi sản phẩm
+D2 --> P21 : Đọc sản phẩm
+P21 --> QL : Kết quả sản phẩm
+
+QL --> P22 : Yêu cầu quản lý danh mục
+P22 --> D2 : Ghi danh mục
+D2 --> P22 : Đọc danh mục
+P22 --> QL : Kết quả danh mục
+
+QL --> P23 : Yêu cầu quản lý nhà cung cấp
+P23 --> D2 : Ghi nhà cung cấp
+D2 --> P23 : Đọc nhà cung cấp
+P23 --> QL : Kết quả nhà cung cấp
+
+QL --> P24 : Yêu cầu quản lý kệ hàng
+P24 --> D2 : Ghi kệ hàng
+D2 --> P24 : Đọc kệ hàng
+P24 --> QL : Kết quả kệ hàng
+@enduml

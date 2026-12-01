@@ -111,7 +111,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             @Param("denNgay") LocalDateTime denNgay
     );
 
-    // Truy vấn tính các con số thống kê tổng chung (tổng số phiếu, tổng tiền, tổng SL thực nhập, tổng SL chứng từ, chênh lệch) của các phiếu 'Hoàn thành'
+    // Truy vấn tính các con số thống kê tổng chung (tổng số phiếu, tổng tiền, tổng SL thực nhập, tổng SL chứng từ, chênh lệch) của các phiếu 'Hoan thanh'
     @Query(value = "SELECT "
             + "COUNT(DISTINCT pn.MaPN) AS tongSoPhieu, "
             + "COALESCE(SUM(ct.SLThucNhap * ct.GiaNhap), 0) AS tongTien, "
@@ -120,7 +120,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             + "COALESCE(SUM(ct.SLTheoChungTu) - SUM(ct.SLThucNhap), 0) AS chenhLech "
             + "FROM PhieuNhapKho pn "
             + "LEFT JOIN ChiTietPhieuNhap ct ON pn.MaPN = ct.MaPN "
-            + "WHERE pn.TrangThai = 'Hoàn thành' "
+            + "WHERE pn.TrangThai = 'Hoan thanh' "
             + "AND pn.NgayNhap >= :tuNgay AND pn.NgayNhap < :denNgay",
             nativeQuery = true)
     ThongKeTongChungProjection thongKeTongChung(
@@ -128,7 +128,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             @Param("denNgay") LocalDateTime denNgay
     );
 
-    // Truy vấn thống kê số phiếu và tổng tiền nhập theo từng nhà cung cấp của các phiếu 'Hoàn thành', sắp xếp tổng tiền giảm dần
+    // Truy vấn thống kê số phiếu và tổng tiền nhập theo từng nhà cung cấp của các phiếu 'Hoan thanh', sắp xếp tổng tiền giảm dần
     @Query(value = "SELECT "
             + "ncc.MaNCC AS maNCC, "
             + "ncc.TenNCC AS tenNCC, "
@@ -137,7 +137,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             + "FROM PhieuNhapKho pn "
             + "JOIN NhaCC ncc ON pn.MaNCC = ncc.MaNCC "
             + "LEFT JOIN ChiTietPhieuNhap ct ON pn.MaPN = ct.MaPN "
-            + "WHERE pn.TrangThai = 'Hoàn thành' "
+            + "WHERE pn.TrangThai = 'Hoan thanh' "
             + "AND pn.NgayNhap >= :tuNgay AND pn.NgayNhap < :denNgay "
             + "GROUP BY ncc.MaNCC, ncc.TenNCC "
             + "ORDER BY tongTien DESC",
@@ -147,7 +147,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             @Param("denNgay") LocalDateTime denNgay
     );
 
-    // Truy vấn thống kê tổng số lượng thực nhập và tổng tiền theo từng sản phẩm của các phiếu 'Hoàn thành', sắp xếp tổng tiền giảm dần
+    // Truy vấn thống kê tổng số lượng thực nhập và tổng tiền theo từng sản phẩm của các phiếu 'Hoan thanh', sắp xếp tổng tiền giảm dần
     @Query(value = "SELECT "
             + "sp.MaSP AS maSP, "
             + "sp.TenSP AS tenSP, "
@@ -156,7 +156,7 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             + "FROM PhieuNhapKho pn "
             + "JOIN ChiTietPhieuNhap ct ON pn.MaPN = ct.MaPN "
             + "JOIN SanPham sp ON ct.MaSP = sp.MaSP "
-            + "WHERE pn.TrangThai = 'Hoàn thành' "
+            + "WHERE pn.TrangThai = 'Hoan thanh' "
             + "AND pn.NgayNhap >= :tuNgay AND pn.NgayNhap < :denNgay "
             + "GROUP BY sp.MaSP, sp.TenSP "
             + "ORDER BY tongTien DESC",
@@ -166,14 +166,14 @@ public interface PhieuNhapBaoCaoRepository extends JpaRepository<PhieuNhapKho, S
             @Param("denNgay") LocalDateTime denNgay
     );
 
-    // Truy vấn thống kê số phiếu và tổng tiền theo từng tháng của các phiếu 'Hoàn thành' trong khoảng thời gian [tuNgay, denNgay)
+    // Truy vấn thống kê số phiếu và tổng tiền theo từng tháng của các phiếu 'Hoan thanh' trong khoảng thời gian [tuNgay, denNgay)
     @Query(value = "SELECT "
             + "MONTH(pn.NgayNhap) AS thang, "
             + "COUNT(DISTINCT pn.MaPN) AS soPhieu, "
             + "COALESCE(SUM(ct.SLThucNhap * ct.GiaNhap), 0) AS tongTien "
             + "FROM PhieuNhapKho pn "
             + "LEFT JOIN ChiTietPhieuNhap ct ON pn.MaPN = ct.MaPN "
-            + "WHERE pn.TrangThai = 'Hoàn thành' "
+            + "WHERE pn.TrangThai = 'Hoan thanh' "
             + "AND pn.NgayNhap >= :tuNgay AND pn.NgayNhap < :denNgay "
             + "GROUP BY MONTH(pn.NgayNhap) "
             + "ORDER BY thang ASC",

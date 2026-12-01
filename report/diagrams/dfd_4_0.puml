@@ -1,0 +1,29 @@
+@startuml dfd_4_0
+skinparam defaultFontName "Arial"
+
+actor "Nhân viên kho" as NV
+
+rectangle "4.1\nLập phiếu\nxuất" as P41
+rectangle "4.2\nCập nhật\ntồn kho xuất" as P42
+rectangle "4.3\nTra cứu\nlịch sử xuất" as P43
+rectangle "4.4\nHủy phiếu\nxuất" as P44
+
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+database "D4\nPhiếu xuất kho" as D4
+
+NV --> P41 : Thông tin lập phiếu xuất
+P41 --> D2 : Đọc sản phẩm và tồn kho
+P41 --> D4 : Ghi phiếu xuất và chi tiết
+P41 --> P42 : Yêu cầu cập nhật tồn kho
+P42 --> D2 : Cập nhật số lượng tồn kho
+P41 --> NV : Kết quả lập phiếu xuất
+
+NV --> P43 : Yêu cầu tra cứu lịch sử xuất
+D4 --> P43 : Đọc phiếu xuất
+P43 --> NV : Danh sách lịch sử xuất
+
+NV --> P44 : Yêu cầu hủy phiếu xuất
+P44 --> D4 : Đọc và cập nhật trạng thái phiếu
+P44 --> D2 : Hoàn lại số lượng tồn kho
+P44 --> NV : Kết quả hủy phiếu xuất
+@enduml

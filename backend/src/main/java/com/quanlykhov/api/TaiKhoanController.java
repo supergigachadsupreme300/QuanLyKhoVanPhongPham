@@ -57,7 +57,7 @@ public class TaiKhoanController {
         taiKhoan.setMaTK(maTK);
         taiKhoan.setTenDangNhap(taiKhoan.getTenDangNhap().trim());
         if (taiKhoan.getTrangThai() == null || taiKhoan.getTrangThai().trim().isEmpty()) {
-            taiKhoan.setTrangThai("Hoạt động");
+            taiKhoan.setTrangThai("Hoat dong");
         }
         TaiKhoan daLuu = taiKhoanRepository.save(taiKhoan);
         return ResponseEntity.status(HttpStatus.CREATED).body(daLuu);
@@ -104,7 +104,7 @@ public class TaiKhoanController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Không tìm thấy tài khoản có mã: " + maTK);
         }
         TaiKhoan tk = ketQua.get();
-        tk.setTrangThai("Khoá");
+        tk.setTrangThai("Khoa");
         return ResponseEntity.ok(taiKhoanRepository.save(tk));
     }
 
@@ -115,7 +115,7 @@ public class TaiKhoanController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Không tìm thấy tài khoản có mã: " + maTK);
         }
         TaiKhoan tk = ketQua.get();
-        tk.setTrangThai("Hoạt động");
+        tk.setTrangThai("Hoat dong");
         return ResponseEntity.ok(taiKhoanRepository.save(tk));
     }
 
@@ -135,7 +135,7 @@ public class TaiKhoanController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Sai tên đăng nhập hoặc mật khẩu.");
         }
         TaiKhoan tk = ketQua.get();
-        if (tk.getTrangThai() == null || !tk.getTrangThai().trim().equalsIgnoreCase("Hoạt động")) {
+        if (tk.getTrangThai() == null || !tk.getTrangThai().trim().equalsIgnoreCase("Hoat dong")) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Tài khoản đang bị khoá.");
         }
         String stored = tk.getMatKhau();

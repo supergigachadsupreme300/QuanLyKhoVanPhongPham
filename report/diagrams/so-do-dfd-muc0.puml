@@ -1,4 +1,5 @@
-@startuml so-do-dfd-muc0
+﻿@startuml so-do-dfd-muc0
+skinparam defaultFontName "Arial"
 skinparam rectangle {
   BackgroundColor #EEF2FF
   BorderColor #3730A3
@@ -8,21 +9,48 @@ skinparam database {
   BorderColor #047857
 }
 
-rectangle "Hệ thống Quản lý Kho\nVăn Phòng Phẩm" as SYS #DBEAFE
-
-actor "Quản trị viên" as A
+actor "Quản trị viên" as Admin
 actor "Quản lý kho" as QL
 actor "Nhân viên kho" as NV
-database "CSDL MySQL" as DB
 
-A --> SYS : Tài khoản, nhân viên,\nvai trò
-SYS --> A : Kết quả quản trị
+rectangle "1.0\nQuản lý\nngười dùng" as P1
+rectangle "2.0\nQuản lý\nhàng hóa" as P2
+rectangle "3.0\nNhập kho" as P3
+rectangle "4.0\nXuất kho" as P4
+rectangle "5.0\nBáo cáo &\nthống kê" as P5
 
-QL --> SYS : Sản phẩm, nhà cung cấp,\nphiếu nhập/xuất
-SYS --> QL : Tồn kho, báo cáo
+database "D1\nTài khoản,\nNhân viên,\nVai trò" as D1
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+database "D3\nPhiếu nhập kho,\nChi tiết phiếu nhập" as D3
+database "D4\nPhiếu xuất kho,\nChi tiết phiếu xuất" as D4
 
-NV --> SYS : Phiếu nhập/xuất,\nsản phẩm
-SYS --> NV : Tồn kho, báo cáo
+Admin --> P1 : Yêu cầu CRUD tài khoản,\nnhân viên, vai trò
+P1 --> D1 : Ghi dữ liệu người dùng
+D1 --> P1 : Đọc dữ liệu người dùng
+P1 --> Admin : Kết quả xử lý người dùng
 
-SYS <--> DB : Dữ liệu
+QL --> P2 : Yêu cầu quản lý sản phẩm,\ndanh mục, nhà cung cấp, kệ hàng
+P2 --> D2 : Ghi dữ liệu hàng hóa
+D2 --> P2 : Đọc dữ liệu hàng hóa
+P2 --> QL : Danh sách, kết quả cập nhật
+
+NV --> P3 : Thông tin lập/hủy phiếu nhập,\nyêu cầu tra cứu/in phiếu nhập
+P3 --> D2 : Đọc thông tin sản phẩm
+P3 --> D3 : Ghi phiếu nhập và chi tiết
+P3 --> D2 : Cập nhật số lượng tồn kho
+P3 --> NV : Kết quả lập/hủy phiếu,\nlịch sử, phiếu in
+
+NV --> P4 : Thông tin lập/hủy phiếu xuất,\nyêu cầu tra cứu lịch sử xuất
+P4 --> D2 : Đọc sản phẩm và tồn kho
+P4 --> D4 : Ghi phiếu xuất và chi tiết
+P4 --> D2 : Cập nhật số lượng tồn kho
+P4 --> NV : Kết quả lập/hủy phiếu,\nlịch sử xuất
+
+QL --> P5 : Yêu cầu báo cáo, thống kê
+NV --> P5 : Yêu cầu báo cáo, thống kê
+D2 --> P5 : Đọc dữ liệu tồn kho
+D3 --> P5 : Đọc dữ liệu nhập kho
+D4 --> P5 : Đọc dữ liệu xuất kho
+P5 --> QL : Báo cáo, thống kê,\ncảnh báo tồn kho
+P5 --> NV : Báo cáo, thống kê,\ncảnh báo tồn kho
 @enduml

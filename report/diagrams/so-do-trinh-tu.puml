@@ -1,4 +1,5 @@
-@startuml so-do-trinh-tu
+﻿@startuml so-do-trinh-tu
+skinparam defaultFontName "Arial"
 actor "Admin" as Admin
 participant "DangNhapFrame" as Login
 participant "DuLieuMau" as Mock

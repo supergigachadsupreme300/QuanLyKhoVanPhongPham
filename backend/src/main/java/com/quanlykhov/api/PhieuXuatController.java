@@ -162,7 +162,7 @@ public class PhieuXuatController {
         PhieuXuatKho phieuMoi = new PhieuXuatKho();
         phieuMoi.setMaPX(maPXMoi);
         phieuMoi.setNgayXuat(LocalDateTime.now());
-        phieuMoi.setTrangThai("Hoàn thành");
+        phieuMoi.setTrangThai("Hoan thanh");
         phieuMoi.setGhiChu(chuanHoaChuoi(request.getGhiChu()));
         phieuMoi.setMaNV(request.getMaNV().trim());
         phieuMoi.setMaKH(request.getMaKH().trim());
@@ -193,7 +193,7 @@ public class PhieuXuatController {
             return ResponseEntity.status(404).body("Không tìm thấy phiếu xuất có mã: " + maPX);
         }
 
-        // Bước 2: Kiểm tra trạng thái phiếu (chỉ được hủy phiếu đang ở trạng thái Hoàn thành)
+        // Bước 2: Kiểm tra trạng thái phiếu (chỉ được hủy phiếu đang ở trạng thái Hoan thanh)
         PhieuXuatKho phieuXuat = ketQua.get();
         String loiTrangThai = kiemTraTrangThaiDeHuy(phieuXuat);
         if (loiTrangThai != null) {
@@ -230,8 +230,8 @@ public class PhieuXuatController {
         if ("Hủy".equals(trangThai)) {
             return "Phiếu xuất " + phieuXuat.getMaPX() + " đã bị hủy trước đó, không thể hủy lần nữa!";
         }
-        if (!"Hoàn thành".equals(trangThai)) {
-            return "Chỉ được hủy phiếu xuất đang ở trạng thái Hoàn thành!";
+        if (!"Hoan thanh".equals(trangThai)) {
+            return "Chỉ được hủy phiếu xuất đang ở trạng thái Hoan thanh!";
         }
         return null;
     }

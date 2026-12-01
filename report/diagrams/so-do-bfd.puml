@@ -1,26 +1,29 @@
-@startwbs
+﻿@startwbs
 skinparam defaultFontName "Arial"
 skinparam defaultFontSize 12
-* H? th?ng Qu?n l? Kho VPP
-** 1. Qu?n tr? h? th?ng
-*** 1.1 Qu?n l? t?i kho?n
-*** 1.2 Qu?n l? nh?n vi?n
-*** 1.3 Qu?n l? vai tr?
-** 2. Qu?n l? h?ng h?a
-*** 2.1 Qu?n l? s?n ph?m
-*** 2.2 Qu?n l? danh m?c
-*** 2.3 Qu?n l? nh? cung c?p
-*** 2.4 Qu?n l? k? h?ng
-** 3. Nh?p kho
-*** 3.1 L?p phi?u nh?p
-*** 3.2 C?p nh?t t?n kho
-*** 3.3 L?ch s? nh?p kho
-** 4. Xu?t kho
-*** 4.1 L?p phi?u xu?t kho
-*** 4.2 C?p nh?t t?n kho
-*** 4.3 L?ch s? xu?t kho
-** 5. B?o c?o & th?ng k?
-*** 5.1 B?o c?o t?n kho
-*** 5.2 B?o c?o nh?p/xu?t
-*** 5.3 C?nh b?o t?n t?i thi?u
+* Hệ thống Quản lý Kho VPP
+** 1. Quản lý người dùng
+*** 1.1 Quản lý tài khoản
+*** 1.2 Quản lý nhân viên
+*** 1.3 Quản lý vai trò và phân quyền
+** 2. Quản lý hàng hóa
+*** 2.1 Quản lý sản phẩm
+*** 2.2 Quản lý danh mục
+*** 2.3 Quản lý nhà cung cấp
+*** 2.4 Quản lý kệ hàng
+** 3. Nhập kho
+*** 3.1 Lập phiếu nhập
+*** 3.2 Cập nhật tồn kho nhập
+*** 3.3 Tra cứu lịch sử nhập kho
+*** 3.4 In và lưu phiếu nhập kho
+*** 3.5 Hủy phiếu nhập
+** 4. Xuất kho
+*** 4.1 Lập phiếu xuất
+*** 4.2 Cập nhật tồn kho xuất
+*** 4.3 Tra cứu lịch sử xuất kho
+*** 4.4 Hủy phiếu xuất
+** 5. Báo cáo và thống kê
+*** 5.1 Thống kê tồn kho
+*** 5.2 Thống kê nhập/xuất kho
+*** 5.3 Cảnh báo tồn kho tối thiểu
 @endwbs

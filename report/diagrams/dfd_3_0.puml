@@ -1,0 +1,34 @@
+@startuml dfd_3_0
+skinparam defaultFontName "Arial"
+
+actor "Nhân viên kho" as NV
+
+rectangle "3.1\nLập phiếu\nnhập" as P31
+rectangle "3.2\nCập nhật\ntồn kho nhập" as P32
+rectangle "3.3\nTra cứu\nlịch sử nhập" as P33
+rectangle "3.4\nIn và lưu\nphiếu nhập" as P34
+rectangle "3.5\nHủy phiếu\nnhập" as P35
+
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+database "D3\nPhiếu nhập kho" as D3
+
+NV --> P31 : Thông tin lập phiếu nhập
+P31 --> D2 : Đọc thông tin sản phẩm
+P31 --> D3 : Ghi phiếu nhập và chi tiết
+P31 --> P32 : Yêu cầu cập nhật tồn kho
+P32 --> D2 : Cập nhật số lượng tồn kho
+P31 --> NV : Kết quả lập phiếu nhập
+
+NV --> P33 : Yêu cầu tra cứu lịch sử nhập
+D3 --> P33 : Đọc phiếu nhập
+P33 --> NV : Danh sách lịch sử nhập
+
+NV --> P34 : Yêu cầu in phiếu nhập
+D3 --> P34 : Đọc phiếu nhập
+P34 --> NV : Phiếu nhập HTML
+
+NV --> P35 : Yêu cầu hủy phiếu nhập
+P35 --> D3 : Đọc và cập nhật trạng thái phiếu
+P35 --> D2 : Hoàn lại số lượng tồn kho
+P35 --> NV : Kết quả hủy phiếu nhập
+@enduml

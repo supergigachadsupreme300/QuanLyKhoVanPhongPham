@@ -1,0 +1,155 @@
+﻿docker :  Image httt-frontend Building 
+At line:1 char:21
++ ... d D:\schools\HTTT; docker compose up -d --build frontend 2>&1 | Out-F ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image httt-frontend Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image httt-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 906B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.1s done
+#2 DONE 0.2s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.32kB 0.1s done
+#3 DONE 0.2s
+
+#4 [frontend internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-17
+#4 DONE 2.7s
+
+#5 [backend internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#5 DONE 2.7s
+
+#6 [backend internal] load .dockerignore
+#6 transferring context: 152B 0.0s done
+#6 DONE 0.1s
+
+#7 [backend stage-0 1/9] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 ...
+
+#8 [frontend internal] load build context
+#8 DONE 0.0s
+
+#9 [backend internal] load build context
+#9 DONE 0.0s
+
+#7 [frontend stage-0 1/9] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 ...
+
+#10 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#10 resolve docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad 0.2s done
+#10 DONE 0.2s
+
+#7 [frontend stage-0 1/9] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 0.2s done
+#7 DONE 0.2s
+
+#9 [backend internal] load build context
+#9 transferring context: 206.97kB 0.7s done
+#9 DONE 0.8s
+
+#8 [frontend internal] load build context
+#8 transferring context: 291.14kB 0.8s done
+#8 DONE 0.8s
+
+#11 [backend stage-1 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [backend build 4/8] COPY backend/pom.xml backend/
+#12 CACHED
+
+#13 [backend build 7/8] COPY backend/src backend/src
+#13 CACHED
+
+#14 [backend build 8/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -pl backend -am package -DskipTests
+#14 CACHED
+
+#15 [backend build 2/8] WORKDIR /app
+#15 CACHED
+
+#16 [backend build 3/8] COPY pom.xml .
+#16 CACHED
+
+#17 [backend build 5/8] COPY frontend/pom.xml frontend/
+#17 CACHED
+
+#18 [backend build 6/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
+#18 CACHED
+
+#19 [backend stage-1 3/3] COPY --from=build /app/backend/target/backend-1.0.0.jar app.jar
+#19 CACHED
+
+#20 [frontend stage-0 3/9] WORKDIR /app
+#20 CACHED
+
+#21 [frontend stage-0 5/9] COPY backend/pom.xml backend/
+#21 CACHED
+
+#22 [frontend stage-0 2/9] RUN apt-get update && apt-get install -y --no-install-recommends         xvfb x11vnc websockify novnc fluxbox xauth x11-utils     && rm -rf /var/lib/apt/lists/*
+#22 CACHED
+
+#23 [frontend stage-0 4/9] COPY pom.xml .
+#23 CACHED
+
+#24 [frontend stage-0 6/9] COPY frontend/pom.xml frontend/
+#24 CACHED
+
+#25 [frontend stage-0 7/9] RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
+#25 CACHED
+
+#26 [frontend stage-0 8/9] COPY frontend/src frontend/src
+#26 CACHED
+
+#27 [backend] exporting to image
+#27 exporting layers 0.0s done
+#27 exporting manifest sha256:3a83cc65d1cce80d475c0111b592a9ba291a4c45459fe27b86b262513147d5db 0.0s done
+#27 exporting config sha256:599835bcea602d5646382eed2b8088eaca64d173acbea0f91c1f216dfefb9df2 0.0s done
+#27 exporting attestation manifest sha256:5d7c4046cf79c1c0fbad05dda2119cbbd080fffd855b063faa878f2c964e2cba
+#27 exporting attestation manifest sha256:5d7c4046cf79c1c0fbad05dda2119cbbd080fffd855b063faa878f2c964e2cba 0.5s done
+#27 exporting manifest list sha256:7e43a675d38791732f0d411943652e9129c73ffce343f143ed0fad4c845c2451
+#27 exporting manifest list sha256:7e43a675d38791732f0d411943652e9129c73ffce343f143ed0fad4c845c2451 0.2s done
+#27 naming to docker.io/library/httt-backend:latest
+#27 naming to docker.io/library/httt-backend:latest 0.0s done
+#27 unpacking to docker.io/library/httt-backend:latest 0.1s done
+#27 DONE 1.2s
+
+#28 [frontend stage-0 9/9] RUN printf '%s\n' '#!/bin/bash' 'rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/.Xauthority' 'XAUTHORITY=/tmp/.Xauthority' 'export XAUTHORITY' 'xauth -q -f /tmp/.Xauthority add :99 . "$(mcookie)"' 'Xvfb :99 -screen 0 1280x800x24 -ac -nolisten tcp -auth /tmp/.Xauthority &' 'for i in $(seq 1 50); do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 0.2; done' 'x11vnc -display :99 -auth /tmp/.Xauthority -nopw -forever -shared -bg -rfbport 5900 -xkb' 'websockify --web=/usr/share/novnc 6080 localhost:5900 &' 'exec mvn -q -pl frontend compile exec:java -Dexec.mainClass=com.quanlykhov.ui.MainFrame' > /usr/local/bin/start-frontend.sh && chmod +x /usr/local/bin/start-frontend.sh
+#28 ...
+
+#29 [backend] resolving provenance for metadata file
+#29 DONE 0.2s
+
+#28 [frontend stage-0 9/9] RUN printf '%s\n' '#!/bin/bash' 'rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/.Xauthority' 'XAUTHORITY=/tmp/.Xauthority' 'export XAUTHORITY' 'xauth -q -f /tmp/.Xauthority add :99 . "$(mcookie)"' 'Xvfb :99 -screen 0 1280x800x24 -ac -nolisten tcp -auth /tmp/.Xauthority &' 'for i in $(seq 1 50); do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 0.2; done' 'x11vnc -display :99 -auth /tmp/.Xauthority -nopw -forever -shared -bg -rfbport 5900 -xkb' 'websockify --web=/usr/share/novnc 6080 localhost:5900 &' 'exec mvn -q -pl frontend compile exec:java -Dexec.mainClass=com.quanlykhov.ui.MainFrame' > /usr/local/bin/start-frontend.sh && chmod +x /usr/local/bin/start-frontend.sh
+#28 DONE 2.2s
+
+#30 [frontend] exporting to image
+#30 exporting layers 0.4s done
+#30 exporting manifest sha256:9f7bbe0084e325fb91d8d6dedcdd2d12d6979c2b7f1ff5fdfcf524b145d2abd4
+#30 exporting manifest sha256:9f7bbe0084e325fb91d8d6dedcdd2d12d6979c2b7f1ff5fdfcf524b145d2abd4 0.1s done
+#30 exporting config sha256:af2cd886731a74ca1f410be7e4be10e62169d756de3aa63167b3f3b6fa1c13c3
+#30 exporting config sha256:af2cd886731a74ca1f410be7e4be10e62169d756de3aa63167b3f3b6fa1c13c3 0.1s done
+#30 exporting attestation manifest sha256:7e65a47510246c903eabbc471216bb7131612c339980a4f552ad6f51fa3224c4
+#30 exporting attestation manifest sha256:7e65a47510246c903eabbc471216bb7131612c339980a4f552ad6f51fa3224c4 0.1s done
+#30 exporting manifest list sha256:cf0302603cdbb0d682f5beb4111d02dac712ab399bb5612524278563f0725818 0.1s done
+#30 naming to docker.io/library/httt-frontend:latest
+#30 naming to docker.io/library/httt-frontend:latest 0.0s done
+#30 unpacking to docker.io/library/httt-frontend:latest 0.1s done
+#30 DONE 1.2s
+
+#31 [frontend] resolving provenance for metadata file
+#31 DONE 0.1s
+ Image httt-backend Built 
+ Image httt-frontend Built 
+ Container quanlykho-backend Running 
+ Container quanlykho-mysql Running 
+ Container quanlykho-frontend Recreate 
+ Container quanlykho-frontend Recreated 
+ Container quanlykho-mysql Waiting 
+ Container quanlykho-mysql Healthy 
+ Container quanlykho-frontend Starting 
+ Container quanlykho-frontend Started 

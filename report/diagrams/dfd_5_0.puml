@@ -1,0 +1,33 @@
+@startuml dfd_5_0
+skinparam defaultFontName "Arial"
+
+actor "Quản lý kho" as QL
+actor "Nhân viên kho" as NV
+
+rectangle "5.1\nBáo cáo\ntồn kho" as P51
+rectangle "5.2\nBáo cáo\nnhập/xuất" as P52
+rectangle "5.3\nCảnh báo\ntồn tối thiểu" as P53
+
+database "D2\nSản phẩm,\nDanh mục,\nNhà cung cấp,\nKệ hàng" as D2
+database "D3\nPhiếu nhập kho" as D3
+database "D4\nPhiếu xuất kho" as D4
+
+QL --> P51 : Yêu cầu báo cáo tồn kho
+NV --> P51 : Yêu cầu báo cáo tồn kho
+D2 --> P51 : Đọc dữ liệu tồn kho
+P51 --> QL : Báo cáo tồn kho
+P51 --> NV : Báo cáo tồn kho
+
+QL --> P52 : Yêu cầu báo cáo nhập/xuất
+NV --> P52 : Yêu cầu báo cáo nhập/xuất
+D3 --> P52 : Đọc dữ liệu nhập kho
+D4 --> P52 : Đọc dữ liệu xuất kho
+P52 --> QL : Báo cáo nhập/xuất
+P52 --> NV : Báo cáo nhập/xuất
+
+QL --> P53 : Yêu cầu cảnh báo tồn
+NV --> P53 : Yêu cầu cảnh báo tồn
+D2 --> P53 : Đọc tồn kho và ngưỡng tối thiểu
+P53 --> QL : Cảnh báo tồn kho tối thiểu
+P53 --> NV : Cảnh báo tồn kho tối thiểu
+@enduml

@@ -86,11 +86,11 @@ public class PhieuKiemKeController {
         // Bước 3: Tự sinh mã phiếu kiểm kê mới (ví dụ PK02, PK03...)
         String maPKMoi = taoMaPhieuKiemKeMoi();
 
-        // Bước 4: Lưu thông tin chung của phiếu kiểm kê (gán rõ ngày hiện tại và trạng thái Hoàn thành)
+        // Bước 4: Lưu thông tin chung của phiếu kiểm kê (gán rõ ngày hiện tại và trạng thái Hoan thanh)
         PhieuKiemKe phieuMoi = new PhieuKiemKe();
         phieuMoi.setMaPK(maPKMoi);
         phieuMoi.setNgayKiem(LocalDateTime.now());
-        phieuMoi.setTrangThai("Hoàn thành");
+        phieuMoi.setTrangThai("Hoan thanh");
         phieuMoi.setGhiChu(chuanHoaChuoi(request.getGhiChu()));
         PhieuKiemKe phieuDaLuu = phieuKiemKeRepository.save(phieuMoi);
 

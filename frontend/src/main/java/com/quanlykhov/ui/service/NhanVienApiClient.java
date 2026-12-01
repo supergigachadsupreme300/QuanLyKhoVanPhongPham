@@ -15,7 +15,22 @@ import java.util.regex.Pattern;
 
 public class NhanVienApiClient {
 
-    private static final String BASE_URL = "http://localhost:8080/api/employees";
+    private static final String BASE_URL = resolveBaseUrl();
+
+    private static String resolveBaseUrl() {
+        String base = System.getenv("API_URL");
+        if (base == null || base.trim().isEmpty()) {
+            base = System.getProperty("api.url");
+        }
+        if (base == null || base.trim().isEmpty()) {
+            base = "http://localhost:8080/api";
+        }
+        base = base.trim();
+        if (base.endsWith("/")) {
+            base = base.substring(0, base.length() - 1);
+        }
+        return base + "/employees";
+    }
     private final HttpClient client = HttpClient.newHttpClient();
 
     public List<NhanVien> layTatCa() throws Exception {

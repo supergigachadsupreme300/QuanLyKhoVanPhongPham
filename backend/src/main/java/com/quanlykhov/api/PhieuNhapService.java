@@ -61,11 +61,11 @@ public class PhieuNhapService {
         // Bước 1: Tạo mã phiếu nhập tự động
         String maPNMoi = taoMaPhieuNhapMoi();
 
-        // Bước 2: Tạo và lưu phiếu nhập kho với thời điểm hiện tại và trạng thái "Hoàn thành"
+        // Bước 2: Tạo và lưu phiếu nhập kho với thời điểm hiện tại và trạng thái "Hoan thanh"
         PhieuNhapKho phieuMoi = new PhieuNhapKho();
         phieuMoi.setMaPN(maPNMoi);
         phieuMoi.setNgayNhap(LocalDateTime.now());
-        phieuMoi.setTrangThai("Hoàn thành");
+        phieuMoi.setTrangThai("Hoan thanh");
         phieuMoi.setGhiChu(yeuCau.getGhiChu());
         phieuMoi.setMaNV(yeuCau.getMaNV().trim());
         phieuMoi.setMaNCC(yeuCau.getMaNCC().trim());

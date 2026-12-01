@@ -1,4 +1,5 @@
-@startuml class_diagram
+﻿@startuml class_diagram
+skinparam defaultFontName "Arial"
 skinparam classAttributeIconSize 0
 
 class Employee {

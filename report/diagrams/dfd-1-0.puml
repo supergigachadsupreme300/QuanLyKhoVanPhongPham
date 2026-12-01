@@ -1,0 +1,26 @@
+@startuml dfd_1_0
+skinparam defaultFontName "Arial"
+
+actor "Quản trị viên" as Admin
+
+rectangle "1.1\nQuản lý\ntài khoản" as P11
+rectangle "1.2\nQuản lý\nnhân viên" as P12
+rectangle "1.3\nQuản lý\nvai trò" as P13
+
+database "D1\nTài khoản,\nNhân viên,\nVai trò" as D1
+
+Admin --> P11 : Yêu cầu quản lý tài khoản
+P11 --> D1 : Ghi tài khoản
+D1 --> P11 : Đọc tài khoản
+P11 --> Admin : Kết quả tài khoản
+
+Admin --> P12 : Yêu cầu quản lý nhân viên
+P12 --> D1 : Ghi nhân viên
+D1 --> P12 : Đọc nhân viên
+P12 --> Admin : Kết quả nhân viên
+
+Admin --> P13 : Yêu cầu quản lý vai trò,\nphân quyền
+P13 --> D1 : Ghi vai trò
+D1 --> P13 : Đọc vai trò
+P13 --> Admin : Kết quả vai trò
+@enduml

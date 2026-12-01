@@ -18,7 +18,19 @@ import java.util.Map;
  */
 public class ApiClient {
 
-    public static final String BASE_URL = "http://localhost:8080/api";
+    public static final String BASE_URL = resolveBaseUrl();
+
+    private static String resolveBaseUrl() {
+        String env = System.getenv("API_URL");
+        if (env != null && !env.trim().isEmpty()) {
+            return env.trim();
+        }
+        String prop = System.getProperty("api.url");
+        if (prop != null && !prop.trim().isEmpty()) {
+            return prop.trim();
+        }
+        return "http://localhost:8080/api";
+    }
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5))

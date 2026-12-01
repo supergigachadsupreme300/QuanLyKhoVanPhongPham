@@ -1,0 +1,229 @@
+﻿docker :  Image httt-frontend Building 
+At line:1 char:21
++ cd D:\schools\HTTT; docker compose up -d --build 2>&1 | Out-File -Fil ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image httt-frontend Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Image httt-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 906B 0.0s done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.1s done
+#2 DONE 0.1s
+
+#3 [frontend internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.28kB 0.2s done
+#3 DONE 0.2s
+
+#4 [backend internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-17
+#4 DONE 2.5s
+
+#5 [frontend internal] load .dockerignore
+#5 transferring context: 152B 0.0s done
+#5 DONE 0.1s
+
+#6 [frontend internal] load build context
+#6 DONE 0.0s
+
+#7 [frontend stage-0 1/9] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 0.1s done
+#7 DONE 0.1s
+
+#6 [frontend internal] load build context
+#6 transferring context: 296.93kB 0.4s done
+#6 DONE 0.6s
+
+#8 [frontend stage-0 2/9] RUN apt-get update && apt-get install -y --no-install-recommends         xvfb x11vnc websockify novnc fluxbox xauth x11-utils     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [frontend stage-0 3/9] WORKDIR /app
+#9 CACHED
+
+#10 [frontend stage-0 4/9] COPY pom.xml .
+#10 CACHED
+
+#11 [frontend stage-0 5/9] COPY backend/pom.xml backend/
+#11 CACHED
+
+#12 [frontend stage-0 6/9] COPY frontend/pom.xml frontend/
+#12 CACHED
+
+#13 [frontend stage-0 7/9] RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
+#13 CACHED
+
+#14 [frontend stage-0 8/9] COPY frontend/src frontend/src
+#14 ...
+
+#15 [backend internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#15 DONE 5.3s
+
+#5 [backend internal] load .dockerignore
+#5 transferring context: 152B 0.0s done
+#5 DONE 0.2s
+
+#7 [backend stage-0 1/9] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 0.1s done
+#7 DONE 0.1s
+
+#14 [frontend stage-0 8/9] COPY frontend/src frontend/src
+#14 DONE 1.9s
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 resolve docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 resolve docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad 0.2s done
+#16 DONE 0.8s
+
+#17 [backend internal] load build context
+#17 transferring context: 212.76kB 0.5s done
+#17 DONE 0.8s
+
+#18 [frontend stage-0 9/9] RUN printf '%s\n' '#!/bin/bash' 'rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/.Xauthority' 'XAUTHORITY=/tmp/.Xauthority' 'export XAUTHORITY' 'xauth -q -f /tmp/.Xauthority add :99 . "$(mcookie)"' 'Xvfb :99 -screen 0 1280x800x24 -ac -nolisten tcp -auth /tmp/.Xauthority &' 'for i in $(seq 1 50); do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 0.2; done' 'x11vnc -display :99 -auth /tmp/.Xauthority -nopw -forever -shared -bg -rfbport 5900 -xkb' 'websockify --web=/usr/share/novnc 6080 localhost:5900 &' 'exec mvn -q -pl frontend compile exec:java' > /usr/local/bin/start-frontend.sh && chmod +x /usr/local/bin/start-frontend.sh
+#18 ...
+
+#19 [backend build 5/8] COPY frontend/pom.xml frontend/
+#19 CACHED
+
+#20 [backend build 2/8] WORKDIR /app
+#20 CACHED
+
+#21 [backend build 3/8] COPY pom.xml .
+#21 CACHED
+
+#22 [backend build 4/8] COPY backend/pom.xml backend/
+#22 CACHED
+
+#23 [backend build 6/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
+#23 CACHED
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc 0B / 2.46kB 0.2s
+#16 ...
+
+#18 [frontend stage-0 9/9] RUN printf '%s\n' '#!/bin/bash' 'rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /tmp/.Xauthority' 'XAUTHORITY=/tmp/.Xauthority' 'export XAUTHORITY' 'xauth -q -f /tmp/.Xauthority add :99 . "$(mcookie)"' 'Xvfb :99 -screen 0 1280x800x24 -ac -nolisten tcp -auth /tmp/.Xauthority &' 'for i in $(seq 1 50); do xdpyinfo -display :99 >/dev/null 2>&1 && break; sleep 0.2; done' 'x11vnc -display :99 -auth /tmp/.Xauthority -nopw -forever -shared -bg -rfbport 5900 -xkb' 'websockify --web=/usr/share/novnc 6080 localhost:5900 &' 'exec mvn -q -pl frontend compile exec:java' > /usr/local/bin/start-frontend.sh && chmod +x /usr/local/bin/start-frontend.sh
+#18 DONE 1.2s
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd 0B / 157B 0.2s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 0B / 26.46MB 0.2s
+#16 sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc 2.46kB / 2.46kB 0.4s done
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 0B / 47.63MB 0.2s
+#16 ...
+
+#24 [backend build 7/8] COPY backend/src backend/src
+#24 DONE 0.5s
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd 157B / 157B 0.6s done
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 2.10MB / 26.46MB 2.4s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 3.15MB / 47.63MB 3.2s
+#16 ...
+
+#25 [frontend] exporting to image
+#25 exporting layers 1.4s done
+#25 exporting manifest sha256:60ebc51ee269b4af609cb1a949ba6d3cbcd4b362d3e982ad5dc7125e8d43cb86 0.2s done
+#25 exporting config sha256:559e861838c66ef83c1abdab7f585c4109c241cdca485646302fc28bb889ede4 0.4s done
+#25 exporting attestation manifest sha256:8e041a3c8c2366912a4911bd1935ca2c90afeb3e35e6cc0d0b705cf473b63dd0 0.2s done
+#25 exporting manifest list sha256:9b1599626f855f6450f0e46e0326a6bf3056fcc53bca869f7bfdbeecb0ba682a 0.1s done
+#25 naming to docker.io/library/httt-frontend:latest 0.0s done
+#25 unpacking to docker.io/library/httt-frontend:latest 0.4s done
+#25 DONE 3.2s
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 4.19MB / 26.46MB 3.5s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 6.29MB / 26.46MB 5.0s
+#16 ...
+
+#26 [frontend] resolving provenance for metadata file
+#26 DONE 0.3s
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 6.29MB / 47.63MB 5.0s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 8.39MB / 26.46MB 5.9s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 9.44MB / 47.63MB 6.5s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 10.49MB / 26.46MB 6.9s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 12.58MB / 26.46MB 8.0s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 12.58MB / 47.63MB 8.1s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 14.68MB / 26.46MB 9.5s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 15.73MB / 47.63MB 10.1s
+#16 ...
+
+#27 [backend build 8/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -pl backend -am package -DskipTests
+#27 ...
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 16.78MB / 26.46MB 10.7s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 18.87MB / 26.46MB 12.2s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 18.87MB / 47.63MB 12.0s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 20.97MB / 26.46MB 13.5s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 22.02MB / 47.63MB 14.6s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 23.07MB / 26.46MB 14.9s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 25.17MB / 26.46MB 16.1s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 25.17MB / 47.63MB 16.2s
+#16 sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 26.46MB / 26.46MB 17.5s done
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 28.31MB / 47.63MB 17.4s
+#16 extracting sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 31.46MB / 47.63MB 18.9s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 34.60MB / 47.63MB 20.0s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 37.75MB / 47.63MB 21.2s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 40.89MB / 47.63MB 22.7s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 44.04MB / 47.63MB 23.4s
+#16 extracting sha256:27a2de24779cdc4edea86c58e8ed187004c17ef6f66eb362ae41ade6d94dbdf6 5.6s done
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 47.19MB / 47.63MB 24.0s
+#16 sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 47.63MB / 47.63MB 26.7s done
+#16 extracting sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5
+#16 extracting sha256:a49af433f27a93ca212b5131b047ea504a80b54aa39fa3f09f9fcf8dd777b8e5 3.5s done
+#16 DONE 31.2s
+
+#27 [backend build 8/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -pl backend -am package -DskipTests
+#27 ...
+
+#16 [backend stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#16 extracting sha256:fed51de5515efe24b0758d6d1708fd08756a8ccf74d4a95e2e9d6fe3a2a96fbd 0.1s done
+#16 extracting sha256:e0c7c1cc49535aa86329d04d35c5abc67e145003cdf4dbae7669e0229f6ce9cc 0.1s done
+#16 DONE 31.4s
+
+#28 [backend stage-1 2/3] WORKDIR /app
+#28 DONE 11.4s
+
+#27 [backend build 8/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -pl backend -am package -DskipTests
+#27 DONE 80.7s
+
+#29 [backend stage-1 3/3] COPY --from=build /app/backend/target/backend-1.0.0.jar app.jar
+#29 DONE 1.5s
+
+#30 [backend] exporting to image
+#30 exporting layers
+#30 exporting layers 7.5s done
+#30 exporting manifest sha256:3a83cc65d1cce80d475c0111b592a9ba291a4c45459fe27b86b262513147d5db 0.1s done
+#30 exporting config sha256:599835bcea602d5646382eed2b8088eaca64d173acbea0f91c1f216dfefb9df2 0.1s done
+#30 exporting attestation manifest sha256:a692e7a4dc119ecc6086ee8b7a5a334b57cfb400b72cc370bece48110ec4827f
+#30 exporting attestation manifest sha256:a692e7a4dc119ecc6086ee8b7a5a334b57cfb400b72cc370bece48110ec4827f 0.2s done
+#30 exporting manifest list sha256:f3fedf3437f79037fbbe51d0234a5f40beba9bf8880bd5d3664a29b13f899c41
+#30 exporting manifest list sha256:f3fedf3437f79037fbbe51d0234a5f40beba9bf8880bd5d3664a29b13f899c41 0.2s done
+#30 naming to docker.io/library/httt-backend:latest
+#30 naming to docker.io/library/httt-backend:latest 0.0s done
+#30 unpacking to docker.io/library/httt-backend:latest
+#30 unpacking to docker.io/library/httt-backend:latest 1.8s done
+#30 DONE 10.1s
+
+#31 [backend] resolving provenance for metadata file
+#31 DONE 0.1s
+ Image httt-backend Built 
+ Image httt-frontend Built 
+ Container quanlykho-mysql Recreate 
+ Container quanlykho-mysql Recreated 
+ Container quanlykho-backend Recreate 
+ Container quanlykho-backend Recreated 
+ Container quanlykho-frontend Recreate 
+ Container quanlykho-frontend Recreated 
+ Container quanlykho-mysql Starting 
+ Container quanlykho-mysql Started 
+ Container quanlykho-mysql Waiting 
+ Container quanlykho-mysql Healthy 
+ Container quanlykho-backend Starting 
+ Container quanlykho-backend Started 
+ Container quanlykho-frontend Starting 
+ Container quanlykho-frontend Started 

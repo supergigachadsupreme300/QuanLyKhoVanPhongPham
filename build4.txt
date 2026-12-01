@@ -1,0 +1,91 @@
+﻿docker :  Image httt-backend Building 
+At line:1 char:21
++ ... hools\HTTT; docker compose up -d --build --force-recreate backend 2>& ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image httt-backend Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 494B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 665B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre
+#3 DONE 1.1s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-17
+#4 DONE 1.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 152B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad
+#7 resolve docker.io/library/eclipse-temurin:17-jre@sha256:ee4019bdd2e65cdb65ce07e5bbeea8f0f986324d5d2829962661bbb6270654ad 0.1s done
+#7 DONE 0.1s
+
+#8 [build 1/8] FROM docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+#8 resolve docker.io/library/maven:3.9-eclipse-temurin-17@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 6.13kB 0.0s done
+#6 DONE 0.1s
+
+#9 [build 2/8] WORKDIR /app
+#9 CACHED
+
+#10 [build 3/8] COPY pom.xml .
+#10 CACHED
+
+#11 [build 4/8] COPY backend/pom.xml backend/
+#11 CACHED
+
+#12 [build 5/8] COPY frontend/pom.xml frontend/
+#12 CACHED
+
+#13 [build 6/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -N install -DskipTests
+#13 CACHED
+
+#14 [build 7/8] COPY backend/src backend/src
+#14 DONE 0.2s
+
+#15 [build 8/8] RUN --mount=type=cache,target=/root/.m2 mvn -q -pl backend -am package -DskipTests
+#15 DONE 13.7s
+
+#16 [stage-1 2/3] WORKDIR /app
+#16 CACHED
+
+#17 [stage-1 3/3] COPY --from=build /app/backend/target/backend-1.0.0.jar app.jar
+#17 DONE 0.3s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 3.4s done
+#18 exporting manifest sha256:1ca500b885f60ac5a4106bd197bbac92a3477e916b06dab7c8ca7ad61d154fac 0.0s done
+#18 exporting config sha256:eb1aa359d24f493361d420ff67bfec183b8eb9ffa51636d2e3a161ac04d56a1d 0.0s done
+#18 exporting attestation manifest sha256:2954bdc3e9826ad554ffe5fff1565738aa94ed53723dcb2f6ed9b38e9f227e35
+#18 exporting attestation manifest sha256:2954bdc3e9826ad554ffe5fff1565738aa94ed53723dcb2f6ed9b38e9f227e35 0.1s done
+#18 exporting manifest list sha256:33f97d527d10bc9cb1e0d48031cffb54474f484a07841cefc114ecfc6c03a02c 0.1s done
+#18 naming to docker.io/library/httt-backend:latest
+#18 naming to docker.io/library/httt-backend:latest done
+#18 unpacking to docker.io/library/httt-backend:latest
+#18 unpacking to docker.io/library/httt-backend:latest 0.6s done
+#18 DONE 4.3s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image httt-backend Built 
+ Container quanlykho-mysql Running 
+ Container quanlykho-backend Recreate 
+ Container quanlykho-backend Recreated 
+ Container quanlykho-mysql Waiting 
+ Container quanlykho-mysql Healthy 
+ Container quanlykho-backend Starting 
+ Container quanlykho-backend Started 
