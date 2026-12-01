@@ -98,7 +98,7 @@ public class PhieuNhapController {
             return ResponseEntity.badRequest().body("Mã nhà cung cấp không tồn tại: " + maNCC);
         }
         NhaCC nhaCC = ketQuaNCC.get();
-        if ("Ngừng hợp tác".equals(nhaCC.getTrangThai())) {
+        if ("Ngung hop tac".equals(nhaCC.getTrangThai())) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body("Nhà cung cấp có mã " + maNCC + " đã ngừng hợp tác, không được lập phiếu nhập!");
         }
@@ -131,7 +131,7 @@ public class PhieuNhapController {
 
             // Kiểm tra sản phẩm không ở trạng thái "Ngừng kinh doanh"
             SanPham sanPham = ketQuaSP.get();
-            if ("Ngừng kinh doanh".equals(sanPham.getTrangThai())) {
+            if ("Ngung kinh doanh".equals(sanPham.getTrangThai())) {
                 return ResponseEntity.status(HttpStatus.CONFLICT)
                         .body("Sản phẩm có mã " + maSP + " đã ngừng kinh doanh, không được nhập kho!");
             }

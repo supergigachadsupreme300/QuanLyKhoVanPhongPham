@@ -41,7 +41,7 @@ public class CanhBaoTonKhoController {
             SanPham sp = tatCaSanPham.get(i);
 
             // Chỉ tính sản phẩm có trạng thái Đang kinh doanh
-            if (!"Đang kinh doanh".equals(sp.getTrangThai())) {
+            if (!"Dang kinh doanh".equals(sp.getTrangThai())) {
                 continue;
             }
             if (sp.getSlTonKho() == null || sp.getSlToiThieu() == null) {

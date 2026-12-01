@@ -71,7 +71,11 @@ docker compose down -v     # remove data volume
 ```
 
 ## Team Members
-- Add team member names here
+- Trần Văn Quý - 3124410296
+- Huỳnh Tấn Phát - 3122410292
+- Lê Thị Phương Trinh - 3123480082
+- Nguyễn Anh Thơ - 3123480069
+- Phan Thế Bảo - 3124410017
 
 ## Features
 - Inventory management

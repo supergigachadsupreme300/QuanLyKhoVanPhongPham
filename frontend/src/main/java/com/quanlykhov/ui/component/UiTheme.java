@@ -92,13 +92,13 @@ public final class UiTheme {
         if (trangThai == null) {
             return TEXT_MUTED;
         }
-        if (trangThai.equalsIgnoreCase("Hoạt động")) {
+        if (trangThai.equalsIgnoreCase("Hoat dong") || trangThai.equalsIgnoreCase("Hoạt động")) {
             return SUCCESS;
         }
-        if (trangThai.equalsIgnoreCase("Khoá")) {
+        if (trangThai.equalsIgnoreCase("Khoa") || trangThai.equalsIgnoreCase("Khoá")) {
             return WARNING;
         }
-        if (trangThai.equalsIgnoreCase("Ngừng hợp tác")) {
+        if (trangThai.equalsIgnoreCase("Ngung hop tac") || trangThai.equalsIgnoreCase("Ngừng hợp tác")) {
             return DANGER;
         }
         return TEXT_MUTED;

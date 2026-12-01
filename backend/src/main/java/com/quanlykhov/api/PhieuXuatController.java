@@ -334,7 +334,7 @@ public class PhieuXuatController {
             }
 
             SanPham sp = spOpt.get();
-            if ("Ngừng kinh doanh".equals(sp.getTrangThai()) || !"Đang kinh doanh".equals(sp.getTrangThai())) {
+            if ("Ngung kinh doanh".equals(sp.getTrangThai()) || !"Dang kinh doanh".equals(sp.getTrangThai())) {
                 return "Sản phẩm " + sp.getTenSP() + " (" + maSP + ") đang ngừng kinh doanh, không thể xuất kho!";
             }
 
