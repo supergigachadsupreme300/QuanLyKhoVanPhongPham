@@ -59,6 +59,12 @@ public class TaiKhoanPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(20, 24, 22, 24));
         khoiTaoGiaoDien();
         taiLaiBang();
+        addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentShown(java.awt.event.ComponentEvent e) {
+                taiLaiBang();
+            }
+        });
     }
 
     private void khoiTaoGiaoDien() {
@@ -313,6 +319,24 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     /**
+     * Tải lại danh sách vai trò từ backend để hộp thoại thêm/sửa tài khoản
+     * luôn thấy được vai trò vừa được tạo ở trang Vai trò & Phân quyền.
+     */
+    private void napDanhSachVaiTro() {
+        try {
+            KetQuaHttp resVT = ApiClient.get("/vai-tro");
+            if (resVT.thanhCong()) {
+                dsVaiTro = toMapList(resVT.body);
+            } else {
+                ThongBao.canhBao(this, "Không tải được danh sách vai trò mới nhất (HTTP "
+                        + resVT.status + "). Danh sách có thể chưa cập nhật.");
+            }
+        } catch (Exception ex) {
+            ThongBao.canhBao(this, "Không tải được danh sách vai trò mới nhất: " + ex.getMessage());
+        }
+    }
+
+    /**
      * Tải lại danh sách nhân viên từ backend để hộp thoại thêm/sửa tài khoản
      * luôn thấy được nhân viên vừa được tạo ở trang Quản lý nhân viên.
      */
@@ -355,6 +379,7 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void xuLyThem() {
+        napDanhSachVaiTro();
         napDanhSachNhanVien();
         LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
         LinkedHashMap<String, String> nhanVienOptions = tuyChonNhanVien();
@@ -397,8 +422,9 @@ public class TaiKhoanPanel extends JPanel {
             ThongBao.canhBao(this, "Vui lòng chọn một tài khoản để sửa.");
             return;
         }
-        LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
+        napDanhSachVaiTro();
         napDanhSachNhanVien();
+        LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
         LinkedHashMap<String, String> nhanVienOptions = tuyChonNhanVien();
         LinkedHashMap<String, String> trangThaiOptions = FormDialog.options(
                 AppConstants.TRANG_THAI_HOAT_DONG, AppConstants.TRANG_THAI_HOAT_DONG,
