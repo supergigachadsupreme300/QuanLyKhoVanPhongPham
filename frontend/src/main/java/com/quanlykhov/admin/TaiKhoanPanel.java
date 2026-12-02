@@ -312,6 +312,24 @@ public class TaiKhoanPanel extends JPanel {
         return map;
     }
 
+    /**
+     * Tải lại danh sách nhân viên từ backend để hộp thoại thêm/sửa tài khoản
+     * luôn thấy được nhân viên vừa được tạo ở trang Quản lý nhân viên.
+     */
+    private void napDanhSachNhanVien() {
+        try {
+            KetQuaHttp resNV = ApiClient.get("/employees");
+            if (resNV.thanhCong()) {
+                dsNhanVien = toMapList(resNV.body);
+            } else {
+                ThongBao.canhBao(this, "Không tải được danh sách nhân viên mới nhất (HTTP "
+                        + resNV.status + "). Danh sách có thể chưa cập nhật.");
+            }
+        } catch (Exception ex) {
+            ThongBao.canhBao(this, "Không tải được danh sách nhân viên mới nhất: " + ex.getMessage());
+        }
+    }
+
     private LinkedHashMap<String, String> tuyChonNhanVien() {
         LinkedHashMap<String, String> map = new LinkedHashMap<String, String>();
         map.put("", "(Chưa gán nhân viên)");
@@ -337,6 +355,7 @@ public class TaiKhoanPanel extends JPanel {
     }
 
     private void xuLyThem() {
+        napDanhSachNhanVien();
         LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
         LinkedHashMap<String, String> nhanVienOptions = tuyChonNhanVien();
         LinkedHashMap<String, String> trangThaiOptions = FormDialog.options(
@@ -379,6 +398,7 @@ public class TaiKhoanPanel extends JPanel {
             return;
         }
         LinkedHashMap<String, String> vaiTroOptions = tuyChonVaiTro();
+        napDanhSachNhanVien();
         LinkedHashMap<String, String> nhanVienOptions = tuyChonNhanVien();
         LinkedHashMap<String, String> trangThaiOptions = FormDialog.options(
                 AppConstants.TRANG_THAI_HOAT_DONG, AppConstants.TRANG_THAI_HOAT_DONG,

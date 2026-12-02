@@ -36,20 +36,22 @@
   \end{figure}
 }
 
-\title{TRƯỜNG ĐẠI HỌC SÀI GÒN \\
-KHOA CÔNG NGHỆ THÔNG TIN \\
----------------o0o--------------- \\
-\IfFileExists{logo_sgu.png}{\includegraphics[width=3cm]{logo_sgu.png}\\}{} 
-Đồ án môn học: Phân tích và Thiết kế Hệ thống Thông tin \\
-Đề tài: Hệ thống Quản lý Kho Văn Phòng Phẩm \\
-\vspace{0.5cm}
-\large Thành viên nhóm 3 \\
-\normalsize
-Trần Văn Quý - 3124410296 \\
-Huỳnh Tấn Phát - 3122410292 \\
-Lê Thị Phương Trinh - 3123480082 \\
-Nguyễn Anh Thơ - 3123480069 \\
-Phan Thế Bảo - 3124410017
+\title{%
+  \vspace{-2cm}
+  {\Large \textbf{TRƯỜNG ĐẠI HỌC SÀI GÒN}} \\[4pt]
+  {\large KHOA CÔNG NGHỆ THÔNG TIN} \\[2pt]
+  {\small \rule{0.6\textwidth}{0.4pt}} \\[12pt]
+  \IfFileExists{logo_sgu.png}{\includegraphics[width=2.5cm]{logo_sgu.png}\\[8pt]}{} 
+  {\LARGE \textbf{ĐỒ ÁN MÔN HỌC}} \\[4pt]
+  {\Large Phân tích và Thiết kế Hệ thống Thông tin} \\[8pt]
+  {\huge \textbf{Hệ thống Quản lý Kho Văn Phòng Phẩm}} \\[16pt]
+  {\large \textbf{Thành viên nhóm 3}} \\[6pt]
+  \normalsize
+  Trần Văn Quý - 3124410296 \\
+  Huỳnh Tấn Phát - 3122410292 \\
+  Lê Thị Phương Trinh - 3123480082 \\
+  Nguyễn Anh Thơ - 3123480069 \\
+  Phan Thế Bảo - 3124410017
 }
 
 \begin{document}
@@ -952,12 +954,5 @@ Gọi API: GET/POST/PUT/DELETE /api/vai-tro. Hiển thị: danh sách vai trò v
 \hline
 \caption{Bảng API tổng hợp}
 \end{longtable}
-
-\appendix
-\chapter{Phụ lục: PlantUML}
-Các file \texttt{.puml} nằm trong thư mục \texttt{report/diagrams}. Để render ảnh, chạy:
-\begin{verbatim}
-java -jar plantuml.jar report/diagrams/*.puml
-\end{verbatim}
 
 \end{document}
